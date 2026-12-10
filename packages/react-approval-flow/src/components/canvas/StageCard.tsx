@@ -83,8 +83,8 @@ export function StageCard({
           <StageIcon />
         </span>
         <div className="raf:flex raf:min-w-0 raf:flex-1 raf:flex-col">
-          <span className="raf:truncate raf:text-sm raf:font-semibold">{name}</span>
-          <span className="raf:text-xs raf:text-muted-foreground">{labels.stepCount(stage.steps.length)}</span>
+          <span dir="auto" className="raf:truncate raf:text-sm raf:font-semibold">{name}</span>
+          <span dir="auto" className="raf:text-xs raf:text-muted-foreground">{labels.stepCount(stage.steps.length)}</span>
         </div>
         {renderNodeExtras?.(stage)}
         <IssueBadge issues={issues} />

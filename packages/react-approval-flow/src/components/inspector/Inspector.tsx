@@ -86,7 +86,7 @@ function PanelHeader({
         <span className="raf:text-[11px] raf:font-semibold raf:tracking-wide raf:text-muted-foreground raf:uppercase">
           {kind}
         </span>
-        <span className="raf:truncate raf:text-sm raf:font-semibold">{title}</span>
+        <span dir="auto" className="raf:truncate raf:text-sm raf:font-semibold">{title}</span>
       </div>
       <IssueBadge issues={issues} />
       {actions}
@@ -245,7 +245,7 @@ function BranchList({ decision }: { decision: DecisionNode }) {
               <span className="raf:min-w-0 raf:flex-1 raf:truncate raf:font-medium">
                 {branch.label || labels.untitled}
               </span>
-              <span className="raf:truncate raf:text-xs raf:text-muted-foreground">
+              <span dir="auto" className="raf:truncate raf:text-xs raf:text-muted-foreground">
                 {describeBranch(branch, decision, format)}
               </span>
               <IssueBadge issues={(issuesById.get(branch.id) ?? []).filter((i) => i.targetId === branch.id)} />
