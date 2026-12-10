@@ -1,0 +1,56 @@
+{
+  "name": "@usmansaleem10/approval-flow-core",
+  "version": "0.1.0",
+  "description": "Framework-free model for tree-shaped approval workflows: immutable operations, validation, Zod schemas and an amount-band adapter.",
+  "license": "MIT",
+  "author": "Muhammad Usman Saleem",
+  "homepage": "https://github.com/usmansaleem10/react-approval-flow-builder#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/usmansaleem10/react-approval-flow-builder.git",
+    "directory": "packages/approval-flow-core"
+  },
+  "bugs": "https://github.com/usmansaleem10/react-approval-flow-builder/issues",
+  "keywords": [
+    "approval",
+    "workflow",
+    "approval-flow",
+    "procurement",
+    "validation",
+    "zod",
+    "typescript"
+  ],
+  "type": "module",
+  "sideEffects": false,
+  "exports": {
+    ".": {
+      "source": "./src/index.ts",
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "files": [
+    "dist",
+    "src",
+    "!src/**/*.test.ts",
+    "!src/test",
+    "CHANGELOG.md"
+  ],
+  "scripts": {
+    "build": "rm -rf dist && tsc -p tsconfig.build.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit"
+  },
+  "dependencies": {
+    "zod": "^4.6.7"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "publishConfig": {
+    "access": "public",
+    "provenance": true
+  }
+}

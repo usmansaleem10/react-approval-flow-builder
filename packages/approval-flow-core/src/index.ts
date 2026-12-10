@@ -1,0 +1,132 @@
+export type * from './types.js';
+export { APPROVER_KINDS, NOTIFICATION_CHANNELS } from './types.js';
+
+export {
+  DEFAULT_SLA_MINUTES,
+  cloneNodeWithNewIds,
+  cloneStepWithNewId,
+  createApprovalStep,
+  createBranch,
+  createCustomStep,
+  createDecision,
+  createEnd,
+  createFlow,
+  createId,
+  createNode,
+  createNotificationStep,
+  createStage,
+  createStep,
+  createTaskStep,
+} from './factories.js';
+
+export {
+  FlowOperationError,
+  type FlowOperationErrorCode,
+  type BranchLocation,
+  type ItemLocation,
+  type NodeLocation,
+  type NodeVisit,
+  type StepLocation,
+  allSteps,
+  ancestorsOf,
+  branchSequencePath,
+  childPath,
+  findBranch,
+  findNode,
+  findStep,
+  getDecision,
+  getNode,
+  getSequence,
+  getStage,
+  indexOf,
+  isTerminated,
+  isWithin,
+  locate,
+  pathsEqual,
+  sequenceOf,
+  walkNodes,
+} from './tree.js';
+
+export {
+  type InsertCheck,
+  addBranch,
+  adjustPathAfterRemoval,
+  canInsertNode,
+  canMoveNode,
+  insertNode,
+  insertStep,
+  isNoopNodeMove,
+  moveBranch,
+  moveNode,
+  moveStep,
+  removeBranch,
+  removeById,
+  removeNode,
+  removeStep,
+  setDefaultBranch,
+  updateBranch,
+  updateFlowMeta,
+  updateNode,
+  updateSequence,
+  updateStep,
+} from './operations.js';
+
+export {
+  type AmountRange,
+  type FormatOptions,
+  type RangeAnalysis,
+  type RangeOverlap,
+  type RangedBranch,
+  AMOUNT_FIELD,
+  amountRange,
+  analyzeRanges,
+  conditionForRange,
+  defaultBranchRanges,
+  describeBranch,
+  fieldLabel,
+  formatAmount,
+  formatCondition,
+  formatRange,
+  isEmptyRange,
+  rangedBranches,
+} from './conditions.js';
+
+export {
+  type CustomStepValidator,
+  type IssueCode,
+  type IssueSeverity,
+  type ValidateOptions,
+  type ValidationIssue,
+  hasErrors,
+  issuesByNode,
+  validate,
+} from './validate.js';
+
+export {
+  type ParseResult,
+  branchSchema,
+  conditionSchema,
+  flowSchema,
+  nodeSchema,
+  parseFlow,
+  parseFlowJson,
+  serializeFlow,
+  stepSchema,
+} from './schema.js';
+
+export {
+  type AmountBand,
+  type AmountBandPolicy,
+  type AmountBandStep,
+  type AmountBandsError,
+  type AmountBandsErrorCode,
+  type AmountBandsResult,
+  type FromAmountBandsOptions,
+  type FromAmountBandsResult,
+  type SkippedStep,
+  fromAmountBands,
+  toAmountBands,
+  toMoney,
+} from './adapters/amountBands.js';
+
+export { createEmptyFlow, createLeaveRequestFlow, createPurchaseOrderFlow } from './examples.js';
