@@ -85,7 +85,9 @@ export function ApprovalForm({ step, onChange, issues, labels, suggestions }: Fo
           min={0}
           step={0.5}
           error={slaError}
-          onChange={(hours) => onChange((s) => ({ ...s, slaMinutes: hours === null ? 0 : Math.round(hours * 60) }), 'sla')}
+          onChange={(hours) =>
+            onChange((s) => ({ ...s, slaMinutes: hours === null ? 0 : Math.round(hours * 60) }), 'sla')
+          }
         />
       </div>
       <p className="raf:-mt-2 raf:text-xs raf:text-muted-foreground">{labels.slaHint}</p>
@@ -142,11 +144,19 @@ export function TaskForm({ step, onChange, issues, labels, suggestions }: FormPr
   const error = fieldError(issues, 'action', labels);
   return (
     <>
-      <TextField label={labels.action} value={step.action} error={error} list={listId} onChange={(action) => onChange((s) => ({ ...s, action }), 'action')} />
+      <TextField
+        label={labels.action}
+        value={step.action}
+        error={error}
+        list={listId}
+        onChange={(action) => onChange((s) => ({ ...s, action }), 'action')}
+      />
       <datalist id={listId}>
-        {(suggestions.actions ?? ['reserve_budget', 'create_purchase_order', 'sync_to_erp', 'archive_document']).map((a) => (
-          <option key={a} value={a} />
-        ))}
+        {(suggestions.actions ?? ['reserve_budget', 'create_purchase_order', 'sync_to_erp', 'archive_document']).map(
+          (a) => (
+            <option key={a} value={a} />
+          ),
+        )}
       </datalist>
     </>
   );

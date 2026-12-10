@@ -46,9 +46,7 @@ export function createBranch(init: Partial<Omit<Branch, 'id'>> = {}): Branch {
 }
 
 /** A new decision always starts valid: one conditional branch plus the default branch. */
-export function createDecision(
-  init: Partial<Omit<DecisionNode, 'kind' | 'id'>> = {},
-): DecisionNode {
+export function createDecision(init: Partial<Omit<DecisionNode, 'kind' | 'id'>> = {}): DecisionNode {
   const firstCondition: Condition = { field: 'amount', op: 'lt', value: 5000 };
   return {
     kind: 'decision',
@@ -65,9 +63,7 @@ export function createEnd(): EndNode {
   return { kind: 'end', id: createId() };
 }
 
-export function createApprovalStep(
-  init: Partial<Omit<ApprovalStep, 'kind' | 'id'>> = {},
-): ApprovalStep {
+export function createApprovalStep(init: Partial<Omit<ApprovalStep, 'kind' | 'id'>> = {}): ApprovalStep {
   return {
     kind: 'approval',
     id: createId(),
@@ -80,9 +76,7 @@ export function createApprovalStep(
   };
 }
 
-export function createNotificationStep(
-  init: Partial<Omit<NotificationStep, 'kind' | 'id'>> = {},
-): NotificationStep {
+export function createNotificationStep(init: Partial<Omit<NotificationStep, 'kind' | 'id'>> = {}): NotificationStep {
   return {
     kind: 'notification',
     id: createId(),
@@ -114,7 +108,7 @@ export function createNode(kind: NodeKind): FlowNode {
 
 export function createCustomStep(
   type: string,
-  init: { caption?: string; data?: { readonly [key: string]: JsonValue } } = {},
+  init: { caption?: string; data?: Readonly<Record<string, JsonValue>> } = {},
 ): CustomStep {
   return { kind: 'custom', id: createId(), type, caption: init.caption ?? type, data: init.data ?? {} };
 }

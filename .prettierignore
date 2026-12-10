@@ -1,7 +1,7 @@
-dist
-dist-demo
+**/dist
 coverage
 playwright-report
 test-results
 pnpm-lock.yaml
 docs/screenshots
+**/CHANGELOG.md

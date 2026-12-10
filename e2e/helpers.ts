@@ -10,7 +10,12 @@ export async function openDemo(page: Page, query = 'fresh'): Promise<void> {
  * Drags with real pointer events in small steps, the way a user does, so dnd-kit's
  * activation distance, collision detection and auto-scroll all run.
  */
-export async function dragTo(page: Page, source: Locator, target: Locator, options: { targetOffsetY?: number } = {}): Promise<void> {
+export async function dragTo(
+  page: Page,
+  source: Locator,
+  target: Locator,
+  options: { targetOffsetY?: number } = {},
+): Promise<void> {
   const from = await source.boundingBox();
   const to = await target.boundingBox();
   if (!from || !to) throw new Error('drag source or target is not visible');
@@ -27,9 +32,12 @@ export async function dragTo(page: Page, source: Locator, target: Locator, optio
   await page.mouse.up();
 }
 
-export const treeItem = (page: Page, name: string | RegExp): Locator => page.getByRole('treeitem', { name, exact: typeof name === 'string' });
+export const treeItem = (page: Page, name: string | RegExp): Locator =>
+  page.getByRole('treeitem', { name, exact: typeof name === 'string' });
 
 /** Names of the stages in document order. */
 export async function stageTitles(page: Page): Promise<string[]> {
-  return page.locator('[data-raf-node-kind="stage"]').evaluateAll((els) => els.map((el) => el.getAttribute('aria-label') ?? ''));
+  return page
+    .locator('[data-raf-node-kind="stage"]')
+    .evaluateAll((els) => els.map((el) => el.getAttribute('aria-label') ?? ''));
 }

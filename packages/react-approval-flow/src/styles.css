@@ -117,17 +117,32 @@
     --raf-c-background: var(--raf-color-background, var(--raf-h-background, var(--raf-d-background)));
     --raf-c-foreground: var(--raf-color-foreground, var(--raf-h-foreground, var(--raf-d-foreground)));
     --raf-c-card: var(--raf-color-card, var(--raf-h-card, var(--raf-d-card)));
-    --raf-c-card-foreground: var(--raf-color-card-foreground, var(--raf-h-card-foreground, var(--raf-d-card-foreground)));
+    --raf-c-card-foreground: var(
+      --raf-color-card-foreground,
+      var(--raf-h-card-foreground, var(--raf-d-card-foreground))
+    );
     --raf-c-popover: var(--raf-color-popover, var(--raf-h-popover, var(--raf-d-popover)));
-    --raf-c-popover-foreground: var(--raf-color-popover-foreground, var(--raf-h-popover-foreground, var(--raf-d-popover-foreground)));
+    --raf-c-popover-foreground: var(
+      --raf-color-popover-foreground,
+      var(--raf-h-popover-foreground, var(--raf-d-popover-foreground))
+    );
     --raf-c-muted: var(--raf-color-muted, var(--raf-h-muted, var(--raf-d-muted)));
-    --raf-c-muted-foreground: var(--raf-color-muted-foreground, var(--raf-h-muted-foreground, var(--raf-d-muted-foreground)));
+    --raf-c-muted-foreground: var(
+      --raf-color-muted-foreground,
+      var(--raf-h-muted-foreground, var(--raf-d-muted-foreground))
+    );
     --raf-c-accent: var(--raf-color-accent, var(--raf-h-accent, var(--raf-d-accent)));
-    --raf-c-accent-foreground: var(--raf-color-accent-foreground, var(--raf-h-accent-foreground, var(--raf-d-accent-foreground)));
+    --raf-c-accent-foreground: var(
+      --raf-color-accent-foreground,
+      var(--raf-h-accent-foreground, var(--raf-d-accent-foreground))
+    );
     --raf-c-border: var(--raf-color-border, var(--raf-h-border, var(--raf-d-border)));
     --raf-c-input: var(--raf-color-input, var(--raf-h-input, var(--raf-d-input)));
     --raf-c-primary: var(--raf-color-primary, var(--raf-h-primary, var(--raf-d-primary)));
-    --raf-c-primary-foreground: var(--raf-color-primary-foreground, var(--raf-h-primary-foreground, var(--raf-d-primary-foreground)));
+    --raf-c-primary-foreground: var(
+      --raf-color-primary-foreground,
+      var(--raf-h-primary-foreground, var(--raf-d-primary-foreground))
+    );
     --raf-c-ring: var(--raf-color-ring, var(--raf-h-ring, var(--raf-d-ring)));
     --raf-c-success: var(--raf-color-success, var(--raf-d-success));
     --raf-c-warning: var(--raf-color-warning, var(--raf-d-warning));
@@ -139,7 +154,17 @@
     --raf-s-pop: var(--raf-shadow-pop, var(--raf-d-shadow-pop));
     --raf-f-sans: var(
       --raf-font-sans,
-      var(--raf-h-font-sans, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif)
+      var(
+        --raf-h-font-sans,
+        ui-sans-serif,
+        system-ui,
+        -apple-system,
+        'Segoe UI',
+        Roboto,
+        'Helvetica Neue',
+        Arial,
+        sans-serif
+      )
     );
     --raf-f-mono: var(--raf-font-mono, ui-monospace, SFMono-Regular, Menlo, Consolas, monospace);
     --raf-density-scale: var(--raf-density, 1);

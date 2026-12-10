@@ -132,7 +132,8 @@ export function toAmountBands(flow: Flow): AmountBandsResult {
   const bands: { range: AmountRange; band: AmountBand }[] = [];
   for (const { branch, steps, terminated } of perBranch) {
     const all = [...prelude, ...steps, ...(terminated ? [] : postlude)];
-    const ranges = branch.condition ? [amountRange(branch.condition) as AmountRange] : defaultRanges;
+    const own = amountRange(branch.condition);
+    const ranges = own ? [own] : defaultRanges;
     for (const range of ranges) bands.push({ range, band: band(range, all) });
   }
   bands.sort((a, b) => a.range.min - b.range.min);
@@ -224,28 +225,21 @@ export interface FromAmountBandsOptions {
 const MONEY = /^\d+(\.\d{1,2})?$/;
 
 export type FromAmountBandsResult =
-  | { readonly ok: true; readonly flow: Flow }
-  | { readonly ok: false; readonly error: AmountBandsError };
+  { readonly ok: true; readonly flow: Flow } | { readonly ok: false; readonly error: AmountBandsError };
 
 /**
  * Builds a flow from a band policy: one amount decision with a branch per band
  * (the open-ended top band becomes the "Otherwise" branch). A single band
  * becomes a flow without a decision.
  */
-export function fromAmountBands(
-  policy: AmountBandPolicy,
-  options: FromAmountBandsOptions = {},
-): FromAmountBandsResult {
+export function fromAmountBands(policy: AmountBandPolicy, options: FromAmountBandsOptions = {}): FromAmountBandsResult {
   const parsed: { range: AmountRange; band: AmountBand }[] = [];
   for (const [i, b] of policy.bands.entries()) {
     if (!MONEY.test(b.amountMin) || (b.amountMax !== null && !MONEY.test(b.amountMax))) {
       return fail('INVALID_BANDS', `Band ${i + 1} has an amount that is not a decimal string.`);
     }
     if (b.autoApprove !== (b.steps.length === 0)) {
-      return fail(
-        'INVALID_BANDS',
-        `Band ${i + 1}: autoApprove must be true exactly when the band has no steps.`,
-      );
+      return fail('INVALID_BANDS', `Band ${i + 1}: autoApprove must be true exactly when the band has no steps.`);
     }
     const range = { min: Number(b.amountMin), max: b.amountMax === null ? null : Number(b.amountMax) };
     if (range.max !== null && range.max <= range.min) {
@@ -273,7 +267,10 @@ export function fromAmountBands(
   }
 
   const meta = { name: options.name ?? 'Imported policy', documentType: options.documentType ?? 'purchase_order' };
-  const format = { ...(options.currency ? { currency: options.currency } : {}), ...(options.locale ? { locale: options.locale } : {}) };
+  const format = {
+    ...(options.currency ? { currency: options.currency } : {}),
+    ...(options.locale ? { locale: options.locale } : {}),
+  };
 
   const only = parsed[0];
   if (parsed.length === 1 && only) {

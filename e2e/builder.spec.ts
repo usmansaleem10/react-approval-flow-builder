@@ -27,13 +27,16 @@ test.describe('drag and drop', () => {
 
     const titles = await stageTitles(page);
     expect(titles.indexOf('Stage "Intake"')).toBeGreaterThan(titles.indexOf('Stage "Executive approval"'));
-    const rootOrder = await page.locator('[data-raf-tree] > [role="treeitem"]').evaluateAll((els) => els.map((el) => el.getAttribute('aria-label')));
+    const rootOrder = await page
+      .locator('[data-raf-tree] > [role="treeitem"]')
+      .evaluateAll((els) => els.map((el) => el.getAttribute('aria-label')));
     expect(rootOrder).toEqual(['Decision "Order amount"', 'Stage "Intake"', 'Stage "Release"']);
   });
 
   test('reorders branches within a decision', async ({ page }) => {
     await openDemo(page);
-    const branches = () => page.locator('[data-raf-branch]').evaluateAll((els) => els.map((el) => el.getAttribute('aria-label')));
+    const branches = () =>
+      page.locator('[data-raf-branch]').evaluateAll((els) => els.map((el) => el.getAttribute('aria-label')));
     expect(await branches()).toEqual(['branch "Small orders"', 'branch "Medium orders"', 'branch "Large orders"']);
 
     const small = treeItem(page, 'branch "Small orders"').locator('div').nth(1);
@@ -84,7 +87,10 @@ test.describe('export', () => {
     const inspector = page.getByRole('complementary', { name: 'Inspector' });
     await inspector.getByLabel('Field', { exact: true }).selectOption('priority');
     await page.getByRole('button', { name: 'Export bands' }).click();
-    await expect(page.getByRole('dialog').locator('[data-raf-bands-error]')).toHaveAttribute('data-raf-bands-error', 'NOT_AN_AMOUNT_DECISION');
+    await expect(page.getByRole('dialog').locator('[data-raf-bands-error]')).toHaveAttribute(
+      'data-raf-bands-error',
+      'NOT_AN_AMOUNT_DECISION',
+    );
   });
 });
 
@@ -97,7 +103,10 @@ test.describe('keyboard', () => {
     await expect(treeItem(page, 'Background task "Reserve budget"')).toBeFocused();
     await page.keyboard.press('ArrowUp');
     await page.keyboard.press('Alt+ArrowDown');
-    const rootOrder = () => page.locator('[data-raf-tree] > [role="treeitem"]').evaluateAll((els) => els.map((el) => el.getAttribute('aria-label')));
+    const rootOrder = () =>
+      page
+        .locator('[data-raf-tree] > [role="treeitem"]')
+        .evaluateAll((els) => els.map((el) => el.getAttribute('aria-label')));
     expect(await rootOrder()).toEqual(['Decision "Order amount"', 'Stage "Intake"', 'Stage "Release"']);
     await page.keyboard.press('Delete');
     expect(await rootOrder()).toEqual(['Decision "Order amount"', 'Stage "Release"']);

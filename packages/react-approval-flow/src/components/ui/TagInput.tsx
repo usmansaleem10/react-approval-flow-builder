@@ -45,7 +45,9 @@ export function TagInput({ id, value, onChange, suggestions = [], placeholder, i
     <div
       className={cn(
         'raf:flex raf:min-h-8 raf:flex-wrap raf:items-center raf:gap-1 raf:rounded-md raf:border raf:bg-card raf:p-1 raf:shadow-card raf:transition-colors raf:focus-within:ring-2',
-        invalid ? 'raf:border-danger raf:focus-within:ring-danger/25' : 'raf:border-input raf:focus-within:border-ring raf:focus-within:ring-ring/30',
+        invalid
+          ? 'raf:border-danger raf:focus-within:ring-danger/25'
+          : 'raf:border-input raf:focus-within:border-ring raf:focus-within:ring-ring/30',
       )}
     >
       <ul className="raf:contents" aria-label={placeholder}>
@@ -84,9 +86,11 @@ export function TagInput({ id, value, onChange, suggestions = [], placeholder, i
       />
       {suggestions.length > 0 ? (
         <datalist id={listId}>
-          {suggestions.filter((s) => !value.includes(s)).map((s) => (
-            <option key={s} value={s} />
-          ))}
+          {suggestions
+            .filter((s) => !value.includes(s))
+            .map((s) => (
+              <option key={s} value={s} />
+            ))}
         </datalist>
       ) : null}
     </div>

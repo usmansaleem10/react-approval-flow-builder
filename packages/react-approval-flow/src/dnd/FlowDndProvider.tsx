@@ -12,27 +12,30 @@ import {
   useSensors,
 } from '@dnd-kit/core';
 import { createNode } from '@usmansaleem10/approval-flow-core';
-import { type ReactNode, createContext, useContext, useMemo, useRef, useState } from 'react';
+import {
+  type ReactNode,
+  type RefObject,
+  createContext,
+  useContext,
+  useLayoutEffect,
+  useMemo,
+  useRef,
+  useState,
+} from 'react';
 
 import { dragName, dropName } from '../state/describe.js';
 import { useEditor } from '../state/context.js';
 import type { EditorAction } from '../state/editorReducer.js';
 import { flowCollisionDetection, flowKeyboardCoordinates } from './collision.js';
 import { DragPreview } from './DragPreview.js';
-import {
-  type DragData,
-  type DropData,
-  type DropPlan,
-  type DropResolution,
-  resolveDrop,
-} from './resolveDrop.js';
+import { type DragData, type DropData, type DropPlan, type DropResolution, resolveDrop } from './resolveDrop.js';
 
 export interface DragState {
   readonly active: DragData | null;
   readonly overId: string | null;
   readonly resolution: DropResolution | null;
   /** Timestamp of the last drop, so click handlers can ignore the click that ends a drag. */
-  readonly lastDropAt: React.RefObject<number>;
+  readonly lastDropAt: RefObject<number>;
 }
 
 const DragStateContext = createContext<DragState | null>(null);
@@ -43,7 +46,8 @@ export function useDragState(): DragState {
   return value;
 }
 
-const asDrag = (data: unknown): DragData | null => (data && typeof data === 'object' && 'type' in data ? (data as DragData) : null);
+const asDrag = (data: unknown): DragData | null =>
+  data && typeof data === 'object' && 'type' in data ? (data as DragData) : null;
 const asDrop = (data: unknown): DropData | null =>
   data && typeof data === 'object' && 'withinIds' in data ? (data as DropData) : null;
 
@@ -66,8 +70,11 @@ export function FlowDndProvider({ children }: { readonly children: ReactNode }) 
     }),
   );
 
+  // Drag callbacks and announcements read the latest flow without re-creating sensors.
   const flowRef = useRef(flow);
-  flowRef.current = flow;
+  useLayoutEffect(() => {
+    flowRef.current = flow;
+  }, [flow]);
 
   const resolve = (event: DragOverEvent | DragEndEvent): DropResolution | null => {
     const drag = asDrag(event.active.data.current);
@@ -158,9 +165,17 @@ export function FlowDndProvider({ children }: { readonly children: ReactNode }) 
     return {
       onDragStart: ({ active: a }) => labels.announcePickUp(name(a.data.current)),
       onDragOver: ({ active: a, over: o }) =>
-        o ? verdict(a.data.current, o.data.current, labels.announceOver(name(a.data.current), target(o.data.current))) : undefined,
+        o
+          ? verdict(a.data.current, o.data.current, labels.announceOver(name(a.data.current), target(o.data.current)))
+          : undefined,
       onDragEnd: ({ active: a, over: o }) =>
-        o ? verdict(a.data.current, o.data.current, labels.announceDrop(name(a.data.current), `on ${target(o.data.current)}`)) : labels.announceCancel(name(a.data.current)),
+        o
+          ? verdict(
+              a.data.current,
+              o.data.current,
+              labels.announceDrop(name(a.data.current), `on ${target(o.data.current)}`),
+            )
+          : labels.announceCancel(name(a.data.current)),
       onDragCancel: ({ active: a }) => labels.announceCancel(name(a.data.current)),
     };
   }, [labels, registry]);

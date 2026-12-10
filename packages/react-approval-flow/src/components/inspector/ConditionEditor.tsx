@@ -13,8 +13,8 @@ const FIELDS = ['amount', 'department', 'priority'] as const;
 export function currencySymbol(currency = 'EUR', locale = 'en'): string {
   try {
     return (
-      new Intl.NumberFormat(locale, { style: 'currency', currency }).formatToParts(0).find((p) => p.type === 'currency')?.value ??
-      currency
+      new Intl.NumberFormat(locale, { style: 'currency', currency }).formatToParts(0).find((p) => p.type === 'currency')
+        ?.value ?? currency
     );
   } catch {
     return currency;
@@ -30,7 +30,11 @@ export function convertCondition(condition: Condition, op: ConditionOp): Conditi
     condition.op === 'in' ? (condition.value[0] ?? '') : condition.op === 'eq' ? String(condition.value) : '';
   switch (op) {
     case 'between':
-      return { field, op, value: { min: numeric, max: condition.op === 'between' ? condition.value.max : numeric + 1000 } };
+      return {
+        field,
+        op,
+        value: { min: numeric, max: condition.op === 'between' ? condition.value.max : numeric + 1000 },
+      };
     case 'gte':
       return { field, op, value: numeric };
     case 'lt':
@@ -71,7 +75,11 @@ export function ConditionEditor({
     <div className="raf:flex raf:flex-col raf:gap-3 raf:rounded-lg raf:border raf:border-border raf:bg-muted/40 raf:p-3">
       <div className="raf:grid raf:grid-cols-2 raf:gap-2">
         <Field label={labels.field} htmlFor={fieldId}>
-          <Select id={fieldId} value={known ? condition.field : '__other'} onChange={(e) => setField(e.target.value === '__other' ? 'cost_center' : e.target.value)}>
+          <Select
+            id={fieldId}
+            value={known ? condition.field : '__other'}
+            onChange={(e) => setField(e.target.value === '__other' ? 'cost_center' : e.target.value)}
+          >
             <option value="amount">Amount</option>
             <option value="department">Department</option>
             <option value="priority">Priority</option>
@@ -79,7 +87,11 @@ export function ConditionEditor({
           </Select>
         </Field>
         <Field label={labels.operator} htmlFor={opId}>
-          <Select id={opId} value={condition.op} onChange={(e) => onChange(convertCondition(condition, e.target.value as ConditionOp), 'op')}>
+          <Select
+            id={opId}
+            value={condition.op}
+            onChange={(e) => onChange(convertCondition(condition, e.target.value as ConditionOp), 'op')}
+          >
             {ops.map((op) => (
               <option key={op} value={op}>
                 {labels.operatorName[op]}
@@ -89,7 +101,11 @@ export function ConditionEditor({
         </Field>
       </div>
       {known ? null : (
-        <TextField label={labels.field} value={condition.field} onChange={(field) => onChange({ ...condition, field }, 'fieldName')} />
+        <TextField
+          label={labels.field}
+          value={condition.field}
+          onChange={(field) => onChange({ ...condition, field }, 'fieldName')}
+        />
       )}
       {condition.op === 'between' ? (
         <div className="raf:grid raf:grid-cols-2 raf:gap-2">
@@ -119,7 +135,12 @@ export function ConditionEditor({
           onChange={(value) => onChange({ ...condition, value: value ?? 0 }, 'value')}
         />
       ) : condition.op === 'eq' ? (
-        <TextField label={labels.value} value={String(condition.value)} error={error} onChange={(value) => onChange({ ...condition, value }, 'value')} />
+        <TextField
+          label={labels.value}
+          value={String(condition.value)}
+          error={error}
+          onChange={(value) => onChange({ ...condition, value }, 'value')}
+        />
       ) : (
         <Field label={labels.values} htmlFor={valueId} error={error}>
           <TagInput

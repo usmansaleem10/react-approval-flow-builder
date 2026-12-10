@@ -69,7 +69,7 @@ export function StepRow({ step, stageId, index, count, level, withinIds, indicat
       style={style}
       data-raf-step-kind={step.kind}
       className={cn(
-        'raf:group/step raf:relative raf:flex raf:min-h-(--raf-step-h) raf:cursor-grab raf:touch-none raf:items-center raf:gap-2 raf:rounded-lg raf:px-1.5 raf:py-1 raf:outline-none raf:transition-colors raf:duration-150 raf:active:cursor-grabbing',
+        'raf:group/step raf:relative raf:flex raf:min-h-(--raf-step-h) raf:cursor-grab raf:touch-none raf:items-center raf:gap-2 raf:rounded-lg raf:px-1.5 raf:py-1 raf:transition-colors raf:duration-150 raf:outline-none raf:active:cursor-grabbing',
         selected ? 'raf:bg-primary/8 raf:ring-2 raf:ring-primary/70' : 'raf:hover:bg-accent/70',
         isDragging && 'raf:opacity-40',
         overInvalid && 'raf:cursor-not-allowed raf:ring-1 raf:ring-danger/60',
@@ -85,10 +85,16 @@ export function StepRow({ step, stageId, index, count, level, withinIds, indicat
           )}
         />
       ) : null}
-      <span aria-hidden="true" className="raf:text-muted-foreground/70 raf:opacity-0 raf:transition-opacity raf:group-hover/step:opacity-100 raf:coarse:opacity-100">
+      <span
+        aria-hidden="true"
+        className="raf:text-muted-foreground/70 raf:opacity-0 raf:transition-opacity raf:group-hover/step:opacity-100 raf:coarse:opacity-100"
+      >
         <GripIcon size={14} />
       </span>
-      <span aria-hidden="true" className={cn('raf:grid raf:size-6 raf:shrink-0 raf:place-items-center raf:rounded-md', tone)}>
+      <span
+        aria-hidden="true"
+        className={cn('raf:grid raf:size-6 raf:shrink-0 raf:place-items-center raf:rounded-md', tone)}
+      >
         {kind.icon}
       </span>
       {kind.renderContent ? (
@@ -96,7 +102,9 @@ export function StepRow({ step, stageId, index, count, level, withinIds, indicat
       ) : (
         <div className="raf:flex raf:min-w-0 raf:flex-1 raf:flex-col">
           <span className="raf:truncate raf:text-sm raf:font-medium">{name}</span>
-          {kind.summary ? <span className="raf:truncate raf:text-xs raf:text-muted-foreground">{kind.summary(step, labels)}</span> : null}
+          {kind.summary ? (
+            <span className="raf:truncate raf:text-xs raf:text-muted-foreground">{kind.summary(step, labels)}</span>
+          ) : null}
         </div>
       )}
       <IssueBadge issues={issues} />
@@ -106,9 +114,18 @@ export function StepRow({ step, stageId, index, count, level, withinIds, indicat
         items={[
           { key: 'duplicate', label: labels.duplicate, onSelect: () => dispatch({ type: 'duplicate', id: step.id }) },
           { key: 'up', label: labels.moveUp, onSelect: () => dispatch({ type: 'nudge', id: step.id, direction: -1 }) },
-          { key: 'down', label: labels.moveDown, onSelect: () => dispatch({ type: 'nudge', id: step.id, direction: 1 }) },
+          {
+            key: 'down',
+            label: labels.moveDown,
+            onSelect: () => dispatch({ type: 'nudge', id: step.id, direction: 1 }),
+          },
           'separator',
-          { key: 'delete', label: labels.remove, danger: true, onSelect: () => dispatch({ type: 'remove', id: step.id }) },
+          {
+            key: 'delete',
+            label: labels.remove,
+            danger: true,
+            onSelect: () => dispatch({ type: 'remove', id: step.id }),
+          },
         ]}
         trigger={
           <button

@@ -45,11 +45,17 @@ export function Palette() {
   return (
     <aside
       aria-label={labels.palette}
-      className={cn('raf:flex raf:w-60 raf:shrink-0 raf:flex-col raf:gap-4 raf:overflow-y-auto raf:border-e raf:border-border raf:bg-background raf:p-3', classNames.palette)}
+      className={cn(
+        'raf:flex raf:w-60 raf:shrink-0 raf:flex-col raf:gap-4 raf:overflow-y-auto raf:border-e raf:border-border raf:bg-background raf:p-3',
+        classNames.palette,
+      )}
     >
       <p className="raf:text-xs raf:text-muted-foreground">{labels.paletteHint}</p>
       <section className="raf:flex raf:flex-col raf:gap-1" aria-labelledby="raf-palette-nodes">
-        <h2 id="raf-palette-nodes" className="raf:px-1 raf:text-[11px] raf:font-semibold raf:tracking-wide raf:text-muted-foreground raf:uppercase">
+        <h2
+          id="raf-palette-nodes"
+          className="raf:px-1 raf:text-[11px] raf:font-semibold raf:tracking-wide raf:text-muted-foreground raf:uppercase"
+        >
           {labels.paletteNodes}
         </h2>
         {NODE_ITEMS.map((item) => (
@@ -66,7 +72,10 @@ export function Palette() {
         ))}
       </section>
       <section className="raf:flex raf:flex-col raf:gap-1" aria-labelledby="raf-palette-steps">
-        <h2 id="raf-palette-steps" className="raf:px-1 raf:text-[11px] raf:font-semibold raf:tracking-wide raf:text-muted-foreground raf:uppercase">
+        <h2
+          id="raf-palette-steps"
+          className="raf:px-1 raf:text-[11px] raf:font-semibold raf:tracking-wide raf:text-muted-foreground raf:uppercase"
+        >
           {labels.paletteSteps}
         </h2>
         {registry.list.map((kind) => (
@@ -126,7 +135,10 @@ function PaletteItem({
         config.classNames.paletteItem,
       )}
     >
-      <span aria-hidden="true" className={cn('raf:grid raf:size-7 raf:shrink-0 raf:place-items-center raf:rounded-md', tone)}>
+      <span
+        aria-hidden="true"
+        className={cn('raf:grid raf:size-7 raf:shrink-0 raf:place-items-center raf:rounded-md', tone)}
+      >
         {icon}
       </span>
       <span className="raf:flex raf:min-w-0 raf:flex-col raf:gap-0.5">

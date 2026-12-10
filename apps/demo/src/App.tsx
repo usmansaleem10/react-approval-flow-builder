@@ -6,7 +6,12 @@ import {
   parseFlowJson,
   serializeFlow,
 } from '@usmansaleem10/approval-flow-core';
-import { type ApprovalFlowTheme, type Density, FlowBuilder, type FlowBuilderHandle } from '@usmansaleem10/react-approval-flow';
+import {
+  type ApprovalFlowTheme,
+  type Density,
+  FlowBuilder,
+  type FlowBuilderHandle,
+} from '@usmansaleem10/react-approval-flow';
 import { useEffect, useMemo, useRef, useState } from 'react';
 
 import { quoteStepKind } from './customSteps';
@@ -26,8 +31,18 @@ const BRANDS: Record<string, { label: string; light: ApprovalFlowTheme; dark: Ap
   indigo: { label: 'Indigo', light: {}, dark: {} },
   teal: {
     label: 'Clinic',
-    light: { colorPrimary: 'oklch(0.55 0.11 185)', colorRing: 'oklch(0.62 0.11 185)', radius: '0.875rem', colorCanvas: 'oklch(0.975 0.006 185)' },
-    dark: { colorPrimary: 'oklch(0.72 0.12 185)', colorPrimaryForeground: 'oklch(0.18 0.03 185)', colorRing: 'oklch(0.72 0.12 185)', radius: '0.875rem' },
+    light: {
+      colorPrimary: 'oklch(0.55 0.11 185)',
+      colorRing: 'oklch(0.62 0.11 185)',
+      radius: '0.875rem',
+      colorCanvas: 'oklch(0.975 0.006 185)',
+    },
+    dark: {
+      colorPrimary: 'oklch(0.72 0.12 185)',
+      colorPrimaryForeground: 'oklch(0.18 0.03 185)',
+      colorRing: 'oklch(0.72 0.12 185)',
+      radius: '0.875rem',
+    },
   },
   ledger: {
     label: 'Ledger',
@@ -56,10 +71,10 @@ interface Prefs {
   rtl: boolean;
 }
 
-function readJson<T>(key: string): T | null {
+function readPrefs(): Partial<Prefs> | null {
   try {
-    const raw = localStorage.getItem(key);
-    return raw ? (JSON.parse(raw) as T) : null;
+    const raw = localStorage.getItem(PREFS_KEY);
+    return raw ? (JSON.parse(raw) as Partial<Prefs>) : null;
   } catch {
     return null;
   }
@@ -93,10 +108,12 @@ export function App() {
   const [initialFlow] = useState(() => (params.has('fresh') ? createPurchaseOrderFlow() : loadFlow()));
   const [prefs, setPrefs] = useState<Prefs>(() => ({
     brand: 'indigo',
-    dark: params.get('theme') === 'dark' || (!params.has('theme') && window.matchMedia('(prefers-color-scheme: dark)').matches),
+    dark:
+      params.get('theme') === 'dark' ||
+      (!params.has('theme') && window.matchMedia('(prefers-color-scheme: dark)').matches),
     density: 'comfortable',
     rtl: false,
-    ...(params.has('fresh') ? {} : readJson<Partial<Prefs>>(PREFS_KEY)),
+    ...(params.has('fresh') ? {} : readPrefs()),
     ...(params.get('theme') ? { dark: params.get('theme') === 'dark' } : {}),
   }));
 
@@ -133,13 +150,23 @@ export function App() {
       <header className="flex flex-wrap items-center gap-x-6 gap-y-2 border-b border-shell-border px-4 py-2.5">
         <div className="flex items-center gap-2.5">
           <span aria-hidden="true" className="grid size-7 place-items-center rounded-lg bg-shell-primary text-white">
-            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round">
+            <svg
+              width="16"
+              height="16"
+              viewBox="0 0 16 16"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="1.6"
+              strokeLinecap="round"
+            >
               <path d="M8 2.5v3.5M8 6 4.5 9.5v4M8 6l3.5 3.5v4" />
             </svg>
           </span>
           <div className="leading-tight">
             <h1 className="text-sm font-semibold">Approval Flow Builder</h1>
-            <p className="text-xs text-shell-muted">Drag, drop and validate approval policies. Everything here is open source.</p>
+            <p className="text-xs text-shell-muted">
+              Drag, drop and validate approval policies. Everything here is open source.
+            </p>
           </div>
         </div>
         <div className="ms-auto flex flex-wrap items-center gap-3 text-xs">
@@ -171,17 +198,39 @@ export function App() {
             </span>
             <div className="flex rounded-md border border-shell-border bg-shell-card p-0.5">
               {Object.entries(BRANDS).map(([key, b]) => (
-                <label key={key} className="cursor-pointer rounded px-2 py-1 has-checked:bg-shell-primary has-checked:text-white">
-                  <input type="radio" name="brand" value={key} checked={prefs.brand === key} onChange={() => setPrefs((p) => ({ ...p, brand: key }))} className="sr-only" />
+                <label
+                  key={key}
+                  className="cursor-pointer rounded px-2 py-1 has-checked:bg-shell-primary has-checked:text-white"
+                >
+                  <input
+                    type="radio"
+                    name="brand"
+                    value={key}
+                    checked={prefs.brand === key}
+                    onChange={() => setPrefs((p) => ({ ...p, brand: key }))}
+                    className="sr-only"
+                  />
                   {b.label}
                 </label>
               ))}
             </div>
           </fieldset>
-          <Toggle label="Dark" checked={prefs.dark} onChange={(dark) => setPrefs((p) => ({ ...p, dark }))} testId="dark-toggle" />
-          <Toggle label="Compact" checked={prefs.density === 'compact'} onChange={(c) => setPrefs((p) => ({ ...p, density: c ? 'compact' : 'comfortable' }))} />
+          <Toggle
+            label="Dark"
+            checked={prefs.dark}
+            onChange={(dark) => setPrefs((p) => ({ ...p, dark }))}
+            testId="dark-toggle"
+          />
+          <Toggle
+            label="Compact"
+            checked={prefs.density === 'compact'}
+            onChange={(c) => setPrefs((p) => ({ ...p, density: c ? 'compact' : 'comfortable' }))}
+          />
           <Toggle label="RTL" checked={prefs.rtl} onChange={(rtl) => setPrefs((p) => ({ ...p, rtl }))} />
-          <a className="font-medium text-shell-primary hover:underline" href="https://github.com/usmansaleem10/react-approval-flow-builder">
+          <a
+            className="font-medium text-shell-primary hover:underline"
+            href="https://github.com/usmansaleem10/react-approval-flow-builder"
+          >
             GitHub
           </a>
         </div>
@@ -205,11 +254,27 @@ export function App() {
   );
 }
 
-function Toggle({ label, checked, onChange, testId }: { label: string; checked: boolean; onChange: (checked: boolean) => void; testId?: string }) {
+function Toggle({
+  label,
+  checked,
+  onChange,
+  testId,
+}: {
+  label: string;
+  checked: boolean;
+  onChange: (checked: boolean) => void;
+  testId?: string;
+}) {
   return (
     <label className="flex cursor-pointer items-center gap-1.5">
-      <input type="checkbox" data-testid={testId} checked={checked} onChange={(e) => onChange(e.target.checked)} className="peer sr-only" />
-      <span className="relative h-4 w-7 rounded-full bg-shell-border transition-colors peer-checked:bg-shell-primary peer-focus-visible:ring-2 peer-focus-visible:ring-shell-primary/40 after:absolute after:top-0.5 after:start-0.5 after:size-3 after:rounded-full after:bg-white after:transition-transform peer-checked:after:translate-x-3 rtl:peer-checked:after:-translate-x-3" />
+      <input
+        type="checkbox"
+        data-testid={testId}
+        checked={checked}
+        onChange={(e) => onChange(e.target.checked)}
+        className="peer sr-only"
+      />
+      <span className="relative h-4 w-7 rounded-full bg-shell-border transition-colors peer-checked:bg-shell-primary peer-focus-visible:ring-2 peer-focus-visible:ring-shell-primary/40 after:absolute after:start-0.5 after:top-0.5 after:size-3 after:rounded-full after:bg-white after:transition-transform peer-checked:after:translate-x-3 rtl:peer-checked:after:-translate-x-3" />
       {label}
     </label>
   );

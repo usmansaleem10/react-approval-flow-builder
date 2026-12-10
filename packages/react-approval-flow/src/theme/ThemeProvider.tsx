@@ -18,10 +18,7 @@ const ThemeContext = createContext<ThemeSettings>({});
  * Provides theme settings to every builder below it. Props given directly to
  * `<FlowBuilder>` take precedence over the provider.
  */
-export function ApprovalFlowThemeProvider({
-  children,
-  ...settings
-}: ThemeSettings & { readonly children: ReactNode }) {
+export function ApprovalFlowThemeProvider({ children, ...settings }: ThemeSettings & { readonly children: ReactNode }) {
   const parent = useContext(ThemeContext);
   const { theme, colorScheme, density, inheritHostTokens } = settings;
   const value = useMemo<ThemeSettings>(

@@ -9,7 +9,8 @@ import {
 
 import { type DragData, type DropData, isCompatible, isInsideDragged } from './resolveDrop.js';
 
-const dragOf = (data: unknown): DragData | null => (data && typeof data === 'object' && 'type' in data ? (data as DragData) : null);
+const dragOf = (data: unknown): DragData | null =>
+  data && typeof data === 'object' && 'type' in data ? (data as DragData) : null;
 const dropOf = (container: DroppableContainer): DropData | null => {
   const data = container.data.current;
   return data && typeof data === 'object' && 'withinIds' in data ? (data as DropData) : null;

@@ -34,9 +34,9 @@ export function StageCard({
   const droppable = useDroppable({ id: `stage:${stage.id}`, data: dropData });
 
   const resolution = drag.resolution;
-  const overThis =
-    drag.overId === `stage:${stage.id}` || stage.steps.some((s) => s.id === drag.overId);
-  const indicator = overThis && resolution?.ok && resolution.indicator?.type === 'step-gap' ? resolution.indicator.index : null;
+  const overThis = drag.overId === `stage:${stage.id}` || stage.steps.some((s) => s.id === drag.overId);
+  const indicator =
+    overThis && resolution?.ok && resolution.indicator?.type === 'step-gap' ? resolution.indicator.index : null;
   const overInvalid = overThis && resolution?.ok === false;
   const acceptsDrag = drag.active?.type === 'step' || drag.active?.type === 'palette-step';
   const name = stage.title || labels.untitled;
@@ -54,8 +54,12 @@ export function StageCard({
       onKeyDown={splitListeners(draggable.listeners).onKeyDown}
       data-raf-node-kind="stage"
       className={cn(
-        'raf:relative raf:w-(--raf-stage-w) raf:rounded-xl raf:border raf:bg-card raf:text-card-foreground raf:shadow-card raf:outline-none raf:transition-[box-shadow,border-color,opacity] raf:duration-200',
-        selected ? 'raf:border-primary raf:ring-2 raf:ring-primary/25' : hasErrors ? 'raf:border-danger/50' : 'raf:border-border',
+        'raf:relative raf:w-(--raf-stage-w) raf:rounded-xl raf:border raf:bg-card raf:text-card-foreground raf:shadow-card raf:transition-[box-shadow,border-color,opacity] raf:duration-200 raf:outline-none',
+        selected
+          ? 'raf:border-primary raf:ring-2 raf:ring-primary/25'
+          : hasErrors
+            ? 'raf:border-danger/50'
+            : 'raf:border-border',
         draggable.isDragging && 'raf:opacity-40',
         overThis && !overInvalid && acceptsDrag && 'raf:border-primary raf:ring-2 raf:ring-primary/20',
         overInvalid && 'raf:cursor-not-allowed raf:border-danger raf:ring-2 raf:ring-danger/20',
@@ -66,10 +70,16 @@ export function StageCard({
         onPointerDown={splitListeners(draggable.listeners).onPointerDown}
         className="raf:group/header raf:flex raf:cursor-grab raf:touch-none raf:items-center raf:gap-2 raf:px-2.5 raf:pt-2.5 raf:pb-2 raf:active:cursor-grabbing"
       >
-        <span aria-hidden="true" className="raf:text-muted-foreground/60 raf:opacity-0 raf:transition-opacity raf:group-hover/header:opacity-100 raf:coarse:opacity-100">
+        <span
+          aria-hidden="true"
+          className="raf:text-muted-foreground/60 raf:opacity-0 raf:transition-opacity raf:group-hover/header:opacity-100 raf:coarse:opacity-100"
+        >
           <GripIcon size={14} />
         </span>
-        <span aria-hidden="true" className="raf:grid raf:size-7 raf:place-items-center raf:rounded-lg raf:bg-primary/10 raf:text-primary">
+        <span
+          aria-hidden="true"
+          className="raf:grid raf:size-7 raf:place-items-center raf:rounded-lg raf:bg-primary/10 raf:text-primary"
+        >
           <StageIcon />
         </span>
         <div className="raf:flex raf:min-w-0 raf:flex-1 raf:flex-col">
@@ -82,11 +92,28 @@ export function StageCard({
           label={labels.moreActions(name)}
           tooltip={labels.moreActions(name)}
           items={[
-            { key: 'duplicate', label: labels.duplicate, onSelect: () => dispatch({ type: 'duplicate', id: stage.id }) },
-            { key: 'up', label: labels.moveUp, onSelect: () => dispatch({ type: 'nudge', id: stage.id, direction: -1 }) },
-            { key: 'down', label: labels.moveDown, onSelect: () => dispatch({ type: 'nudge', id: stage.id, direction: 1 }) },
+            {
+              key: 'duplicate',
+              label: labels.duplicate,
+              onSelect: () => dispatch({ type: 'duplicate', id: stage.id }),
+            },
+            {
+              key: 'up',
+              label: labels.moveUp,
+              onSelect: () => dispatch({ type: 'nudge', id: stage.id, direction: -1 }),
+            },
+            {
+              key: 'down',
+              label: labels.moveDown,
+              onSelect: () => dispatch({ type: 'nudge', id: stage.id, direction: 1 }),
+            },
             'separator',
-            { key: 'delete', label: labels.remove, danger: true, onSelect: () => dispatch({ type: 'remove', id: stage.id }) },
+            {
+              key: 'delete',
+              label: labels.remove,
+              danger: true,
+              onSelect: () => dispatch({ type: 'remove', id: stage.id }),
+            },
           ]}
           trigger={
             <button
@@ -106,8 +133,15 @@ export function StageCard({
         />
       </div>
 
-      <SortableContext id={`steps:${stage.id}`} items={stage.steps.map((s) => s.id)} strategy={verticalListSortingStrategy}>
-        <ul role="group" className="raf:mx-1.5 raf:flex raf:flex-col raf:gap-0.5 raf:border-t raf:border-border raf:pt-1.5">
+      <SortableContext
+        id={`steps:${stage.id}`}
+        items={stage.steps.map((s) => s.id)}
+        strategy={verticalListSortingStrategy}
+      >
+        <ul
+          role="group"
+          className="raf:mx-1.5 raf:flex raf:flex-col raf:gap-0.5 raf:border-t raf:border-border raf:pt-1.5"
+        >
           {stage.steps.map((step, index) => (
             <StepRow
               key={step.id}
@@ -117,7 +151,13 @@ export function StageCard({
               count={stage.steps.length}
               level={level + 1}
               withinIds={withinIds}
-              indicator={indicator === index ? 'before' : indicator === stage.steps.length && index === stage.steps.length - 1 ? 'after' : null}
+              indicator={
+                indicator === index
+                  ? 'before'
+                  : indicator === stage.steps.length && index === stage.steps.length - 1
+                    ? 'after'
+                    : null
+              }
             />
           ))}
           {stage.steps.length === 0 ? (
@@ -143,7 +183,8 @@ export function StageCard({
             label: kind.label,
             description: kind.description,
             icon: kind.icon,
-            onSelect: () => dispatch({ type: 'insertStep', at: { stage: path, index: stage.steps.length }, step: kind.create() }),
+            onSelect: () =>
+              dispatch({ type: 'insertStep', at: { stage: path, index: stage.steps.length }, step: kind.create() }),
           }))}
           trigger={
             <button

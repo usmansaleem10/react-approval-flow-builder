@@ -22,7 +22,15 @@ describe('schema', () => {
           kind: 'stage',
           id: 's',
           title: 'S',
-          steps: [{ kind: 'custom', id: 'c', caption: 'Sign', type: 'sign', data: { signer: 'cfo', copies: [1, 2], meta: { a: null } } }],
+          steps: [
+            {
+              kind: 'custom',
+              id: 'c',
+              caption: 'Sign',
+              type: 'sign',
+              data: { signer: 'cfo', copies: [1, 2], meta: { a: null } },
+            },
+          ],
         },
       ],
     };
@@ -51,7 +59,14 @@ describe('schema', () => {
           kind: 'decision',
           id: 'd',
           title: 'D',
-          branches: [{ id: 'b', label: 'B', condition: { field: 'amount', op: 'between', value: { min: -1, max: 5 } }, sequence: [] }],
+          branches: [
+            {
+              id: 'b',
+              label: 'B',
+              condition: { field: 'amount', op: 'between', value: { min: -1, max: 5 } },
+              sequence: [],
+            },
+          ],
         },
       ],
     };

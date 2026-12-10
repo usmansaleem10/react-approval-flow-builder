@@ -50,12 +50,7 @@ export function SequenceView({ nodes, path, level, withinIds, stretchLast = fals
   );
 }
 
-function NodeView(props: {
-  node: FlowNode;
-  path: NodePath;
-  level: number;
-  withinIds: readonly string[];
-}) {
+function NodeView(props: { node: FlowNode; path: NodePath; level: number; withinIds: readonly string[] }) {
   switch (props.node.kind) {
     case 'stage':
       return <StageCard stage={props.node} path={props.path} level={props.level} withinIds={props.withinIds} />;
@@ -87,7 +82,7 @@ function EndNodeView({ node, level }: { node: EndNode; level: number }) {
       onPointerDown={splitListeners(draggable.listeners).onPointerDown}
       data-raf-node-kind="end"
       className={cn(
-        'raf:inline-flex raf:h-8 raf:cursor-grab raf:touch-none raf:items-center raf:gap-1.5 raf:rounded-full raf:border raf:bg-card raf:ps-2.5 raf:pe-3 raf:text-xs raf:font-semibold raf:text-foreground raf:shadow-card raf:outline-none raf:transition-shadow raf:duration-150',
+        'raf:inline-flex raf:h-8 raf:cursor-grab raf:touch-none raf:items-center raf:gap-1.5 raf:rounded-full raf:border raf:bg-card raf:ps-2.5 raf:pe-3 raf:text-xs raf:font-semibold raf:text-foreground raf:shadow-card raf:transition-shadow raf:duration-150 raf:outline-none',
         selected ? 'raf:border-primary raf:ring-2 raf:ring-primary/25' : 'raf:border-border',
         draggable.isDragging && 'raf:opacity-40',
         config.classNames.end,
@@ -137,7 +132,11 @@ function DecisionView({
       aria-describedby={draggable.attributes['aria-describedby']}
       onKeyDown={splitListeners(draggable.listeners).onKeyDown}
       data-raf-node-kind="decision"
-      className={cn('raf:flex raf:flex-col raf:items-center raf:outline-none', draggable.isDragging && 'raf:opacity-40', classNames.decision)}
+      className={cn(
+        'raf:flex raf:flex-col raf:items-center raf:outline-none',
+        draggable.isDragging && 'raf:opacity-40',
+        classNames.decision,
+      )}
     >
       <div
         onPointerDown={splitListeners(draggable.listeners).onPointerDown}
@@ -169,12 +168,33 @@ function DecisionView({
             label={labels.moreActions(name)}
             tooltip={labels.moreActions(name)}
             items={[
-              { key: 'branch', label: labels.addBranch, onSelect: () => dispatch({ type: 'addBranch', decisionId: decision.id }) },
-              { key: 'duplicate', label: labels.duplicate, onSelect: () => dispatch({ type: 'duplicate', id: decision.id }) },
-              { key: 'up', label: labels.moveUp, onSelect: () => dispatch({ type: 'nudge', id: decision.id, direction: -1 }) },
-              { key: 'down', label: labels.moveDown, onSelect: () => dispatch({ type: 'nudge', id: decision.id, direction: 1 }) },
+              {
+                key: 'branch',
+                label: labels.addBranch,
+                onSelect: () => dispatch({ type: 'addBranch', decisionId: decision.id }),
+              },
+              {
+                key: 'duplicate',
+                label: labels.duplicate,
+                onSelect: () => dispatch({ type: 'duplicate', id: decision.id }),
+              },
+              {
+                key: 'up',
+                label: labels.moveUp,
+                onSelect: () => dispatch({ type: 'nudge', id: decision.id, direction: -1 }),
+              },
+              {
+                key: 'down',
+                label: labels.moveDown,
+                onSelect: () => dispatch({ type: 'nudge', id: decision.id, direction: 1 }),
+              },
               'separator',
-              { key: 'delete', label: labels.remove, danger: true, onSelect: () => dispatch({ type: 'remove', id: decision.id }) },
+              {
+                key: 'delete',
+                label: labels.remove,
+                danger: true,
+                onSelect: () => dispatch({ type: 'remove', id: decision.id }),
+              },
             ]}
             trigger={
               <button
@@ -195,7 +215,11 @@ function DecisionView({
         </div>
       </div>
       <div className="raf-line-v raf:h-4" aria-hidden="true" />
-      <SortableContext id={`branches:${decision.id}`} items={decision.branches.map((b) => b.id)} strategy={horizontalListSortingStrategy}>
+      <SortableContext
+        id={`branches:${decision.id}`}
+        items={decision.branches.map((b) => b.id)}
+        strategy={horizontalListSortingStrategy}
+      >
         <div role="group" data-all-ended={allEnd ? '' : undefined} className="raf-branches raf:flex raf:items-stretch">
           {decision.branches.map((branch, index) => (
             <BranchColumn
@@ -287,11 +311,31 @@ function BranchColumn({
           label={labels.moreActions(name)}
           tooltip={labels.moreActions(name)}
           items={[
-            { key: 'default', label: labels.makeDefault, disabled: isDefault, onSelect: () => dispatch({ type: 'setDefaultBranch', id: branch.id }) },
-            { key: 'left', label: labels.moveLeft, disabled: index === 0, onSelect: () => dispatch({ type: 'nudge', id: branch.id, direction: -1 }) },
-            { key: 'right', label: labels.moveRight, disabled: index === decision.branches.length - 1, onSelect: () => dispatch({ type: 'nudge', id: branch.id, direction: 1 }) },
+            {
+              key: 'default',
+              label: labels.makeDefault,
+              disabled: isDefault,
+              onSelect: () => dispatch({ type: 'setDefaultBranch', id: branch.id }),
+            },
+            {
+              key: 'left',
+              label: labels.moveLeft,
+              disabled: index === 0,
+              onSelect: () => dispatch({ type: 'nudge', id: branch.id, direction: -1 }),
+            },
+            {
+              key: 'right',
+              label: labels.moveRight,
+              disabled: index === decision.branches.length - 1,
+              onSelect: () => dispatch({ type: 'nudge', id: branch.id, direction: 1 }),
+            },
             'separator',
-            { key: 'delete', label: labels.remove, danger: true, onSelect: () => dispatch({ type: 'remove', id: branch.id }) },
+            {
+              key: 'delete',
+              label: labels.remove,
+              danger: true,
+              onSelect: () => dispatch({ type: 'remove', id: branch.id }),
+            },
           ]}
           trigger={
             <button

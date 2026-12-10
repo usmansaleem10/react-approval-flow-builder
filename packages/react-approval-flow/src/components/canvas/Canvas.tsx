@@ -43,7 +43,7 @@ export function Canvas({ scrollRef, contentRef }: CanvasProps) {
     if ((keepFocus || treeRef.current?.contains(document.activeElement)) && document.activeElement !== el) {
       el.focus({ preventScroll: true });
     }
-    el.scrollIntoView?.({ block: 'nearest', inline: 'nearest' });
+    el.scrollIntoView({ block: 'nearest', inline: 'nearest' });
   }, [selectedId, flow]);
 
   const onKeyDown = (event: KeyboardEvent<HTMLDivElement>) => {
@@ -55,7 +55,10 @@ export function Canvas({ scrollRef, contentRef }: CanvasProps) {
     const backward = dir === 'rtl' ? 'ArrowRight' : 'ArrowLeft';
     const loc = locate(flow, itemId);
 
-    if (event.altKey && (event.key === 'ArrowUp' || event.key === 'ArrowDown' || event.key === forward || event.key === backward)) {
+    if (
+      event.altKey &&
+      (event.key === 'ArrowUp' || event.key === 'ArrowDown' || event.key === forward || event.key === backward)
+    ) {
       const vertical = event.key === 'ArrowUp' || event.key === 'ArrowDown';
       if (loc?.kind === 'branch' ? vertical : !vertical) return;
       event.preventDefault();
@@ -102,9 +105,16 @@ export function Canvas({ scrollRef, contentRef }: CanvasProps) {
       aria-label={labels.canvas}
       data-raf-canvas=""
       onClick={() => dispatch({ type: 'select', id: null })}
-      className={cn('raf-canvas-grid raf:relative raf:min-h-0 raf:min-w-0 raf:flex-1 raf:overflow-auto', classNames.canvas)}
+      className={cn(
+        'raf-canvas-grid raf:relative raf:min-h-0 raf:min-w-0 raf:flex-1 raf:overflow-auto',
+        classNames.canvas,
+      )}
     >
-      <div ref={contentRef} style={{ zoom }} className="raf:mx-auto raf:flex raf:w-max raf:min-w-full raf:justify-center raf:px-12 raf:py-10">
+      <div
+        ref={contentRef}
+        style={{ zoom }}
+        className="raf:mx-auto raf:flex raf:w-max raf:min-w-full raf:justify-center raf:px-12 raf:py-10"
+      >
         <RovingContext value={tabStop}>
           <div
             ref={treeRef}

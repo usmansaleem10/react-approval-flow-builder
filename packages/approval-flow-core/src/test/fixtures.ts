@@ -82,10 +82,7 @@ export const flowOf = (...nodes: FlowNode[]): Flow => ({
 export function sampleFlow(): Flow {
   return flowOf(
     stage('S1'),
-    decision('D1', [
-      branch('B1', between(0, 5000), [stage('S2')]),
-      branch('B2', null, [stage('S3'), end('END1')]),
-    ]),
+    decision('D1', [branch('B1', between(0, 5000), [stage('S2')]), branch('B2', null, [stage('S3'), end('END1')])]),
     stage('S4', [approval('S4.a'), notify('S4.n')]),
   );
 }

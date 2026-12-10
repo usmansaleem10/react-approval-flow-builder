@@ -53,9 +53,9 @@ export function themeToStyle(theme: ApprovalFlowTheme | undefined): CSSPropertie
   if (!theme) return style;
   for (const [key, value] of Object.entries(theme)) {
     const cssVar = (THEME_TOKENS as Record<string, string | undefined>)[key];
-    if (cssVar && value !== undefined && value !== '') style[cssVar] = value;
+    if (cssVar && value) style[cssVar] = value;
   }
-  return style as CSSProperties;
+  return style;
 }
 
 /** Explicit light palette (identical to the built-in fallback, but overrides host tokens). */

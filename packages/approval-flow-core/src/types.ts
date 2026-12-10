@@ -61,13 +61,7 @@ export type Step = ApprovalStep | NotificationStep | TaskStep | CustomStep;
 export type BuiltInStepKind = Exclude<StepKind, 'custom'>;
 export type StepKind = Step['kind'];
 
-export const APPROVER_KINDS = [
-  'role',
-  'department_role',
-  'user_list',
-  'reporting_line',
-  'authority_band',
-] as const;
+export const APPROVER_KINDS = ['role', 'department_role', 'user_list', 'reporting_line', 'authority_band'] as const;
 export type ApproverKind = (typeof APPROVER_KINDS)[number];
 
 export interface Approver {
@@ -111,13 +105,7 @@ export interface TaskStep {
 }
 
 /** Any JSON-serialisable value. */
-export type JsonValue =
-  | string
-  | number
-  | boolean
-  | null
-  | readonly JsonValue[]
-  | { readonly [key: string]: JsonValue };
+export type JsonValue = string | number | boolean | null | readonly JsonValue[] | { readonly [key: string]: JsonValue };
 
 /**
  * A host-defined step kind (e.g. "Sign contract", "Request a quote").
@@ -129,7 +117,7 @@ export interface CustomStep {
   readonly id: string;
   readonly caption: string;
   readonly type: string;
-  readonly data: { readonly [key: string]: JsonValue };
+  readonly data: Readonly<Record<string, JsonValue>>;
 }
 
 // ---------------------------------------------------------------------------

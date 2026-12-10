@@ -161,11 +161,7 @@ function checkSequence(seq: Sequence, push: Push): void {
   });
 }
 
-function checkStage(
-  stage: StageNode,
-  push: Push,
-  customSteps: Readonly<Record<string, CustomStepValidator>>,
-): void {
+function checkStage(stage: StageNode, push: Push, customSteps: Readonly<Record<string, CustomStepValidator>>): void {
   const base = { targetId: stage.id, targetKind: 'node', nodeId: stage.id } as const;
   if (!stage.title.trim()) {
     push({ ...base, code: 'STAGE_TITLE_REQUIRED', severity: 'warning', message: 'Give the stage a title.' });

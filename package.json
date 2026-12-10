@@ -10,7 +10,7 @@
     "dev": "pnpm --filter demo dev",
     "build": "pnpm -r --filter ./packages/* build && pnpm --filter demo build",
     "build:packages": "pnpm -r --filter ./packages/* build",
-    "typecheck": "pnpm -r typecheck",
+    "typecheck": "pnpm -r typecheck && tsc -p tsconfig.json --noEmit",
     "lint": "eslint .",
     "test": "vitest run --coverage",
     "test:watch": "vitest",

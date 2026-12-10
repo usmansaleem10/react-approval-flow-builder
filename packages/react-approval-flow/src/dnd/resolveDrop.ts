@@ -31,7 +31,12 @@ export type DropData =
   | { readonly type: 'node-slot'; readonly path: NodePath; readonly withinIds: readonly string[] }
   | { readonly type: 'stage'; readonly stageId: string; readonly withinIds: readonly string[] }
   | { readonly type: 'step'; readonly id: string; readonly stageId: string; readonly withinIds: readonly string[] }
-  | { readonly type: 'branch'; readonly id: string; readonly decisionId: string; readonly withinIds: readonly string[] };
+  | {
+      readonly type: 'branch';
+      readonly id: string;
+      readonly decisionId: string;
+      readonly withinIds: readonly string[];
+    };
 
 export type DropPlan =
   | { readonly type: 'insertNode'; readonly at: NodePath; readonly kind: NodeKind }
@@ -87,7 +92,10 @@ export function isCompatible(drag: DragData, drop: DropData): boolean {
 /** Targets inside the dragged node itself are ignored (the source stays rendered while dragging). */
 export function isInsideDragged(drag: DragData, drop: DropData): boolean {
   if (drag.type !== 'node') return false;
-  return drop.withinIds.includes(drag.id) || (drop.type !== 'node-slot' && drop.type !== 'branch' && drop.stageId === drag.id);
+  return (
+    drop.withinIds.includes(drag.id) ||
+    (drop.type !== 'node-slot' && drop.type !== 'branch' && drop.stageId === drag.id)
+  );
 }
 
 /**
@@ -157,7 +165,11 @@ function resolveStep(
     const over = steps.findIndex((s) => s.id === drop.id);
     if (over === source.path.index || over === -1) return { ok: true, plan: { type: 'noop' }, indicator: null };
     const to = over > source.path.index ? over + 1 : over;
-    return { ok: true, plan: { type: 'moveStep', id: drag.id, to: { stage: stage.path, index: to } }, indicator: { type: 'sorting' } };
+    return {
+      ok: true,
+      plan: { type: 'moveStep', id: drag.id, to: { stage: stage.path, index: to } },
+      indicator: { type: 'sorting' },
+    };
   }
   if (sameStage && (index === source.path.index || index === source.path.index + 1)) {
     return { ok: true, plan: { type: 'noop' }, indicator: null };

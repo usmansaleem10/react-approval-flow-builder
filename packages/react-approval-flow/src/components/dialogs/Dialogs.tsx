@@ -28,7 +28,11 @@ function download(filename: string, text: string): void {
   URL.revokeObjectURL(url);
 }
 
-const slug = (name: string): string => name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '') || 'flow';
+const slug = (name: string): string =>
+  name
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/(^-|-$)/g, '') || 'flow';
 
 function CodeBlock({ text, label }: { text: string; label: string }) {
   return (
@@ -92,12 +96,18 @@ export function ExportBandsDialog({ open, onOpenChange }: { open: boolean; onOpe
       {result === null ? null : result.ok ? (
         <div className="raf:flex raf:flex-col raf:gap-3">
           {result.skipped.length > 0 ? (
-            <p className="raf:rounded-md raf:bg-warning/12 raf:px-3 raf:py-2 raf:text-xs raf:text-warning">{labels.bandsSkipped(result.skipped.length)}</p>
+            <p className="raf:rounded-md raf:bg-warning/12 raf:px-3 raf:py-2 raf:text-xs raf:text-warning">
+              {labels.bandsSkipped(result.skipped.length)}
+            </p>
           ) : null}
           <CodeBlock text={text} label={labels.exportBands} />
         </div>
       ) : (
-        <div role="alert" data-raf-bands-error={result.error.code} className="raf:flex raf:flex-col raf:gap-2 raf:rounded-lg raf:border raf:border-danger/40 raf:bg-danger/8 raf:p-3 raf:text-sm">
+        <div
+          role="alert"
+          data-raf-bands-error={result.error.code}
+          className="raf:flex raf:flex-col raf:gap-2 raf:rounded-lg raf:border raf:border-danger/40 raf:bg-danger/8 raf:p-3 raf:text-sm"
+        >
           <p className="raf:font-medium raf:text-danger">{labels.bandsUnsupported}</p>
           <p>{result.error.message}</p>
           <p className="raf:font-mono raf:text-xs raf:text-muted-foreground">{result.error.code}</p>
@@ -180,7 +190,11 @@ export function ImportDialog({ open, onOpenChange }: { open: boolean; onOpenChan
           <input type="file" accept="application/json,.json" onChange={(e) => void onFile(e)} className="raf:text-xs" />
         </label>
         {errors.length > 0 ? (
-          <div id={errorId} role="alert" className="raf:rounded-lg raf:border raf:border-danger/40 raf:bg-danger/8 raf:p-3 raf:text-xs">
+          <div
+            id={errorId}
+            role="alert"
+            className="raf:rounded-lg raf:border raf:border-danger/40 raf:bg-danger/8 raf:p-3 raf:text-xs"
+          >
             <p className="raf:mb-1 raf:font-medium raf:text-danger">{labels.importInvalid}</p>
             <ul className="raf:flex raf:flex-col raf:gap-0.5 raf:font-mono">
               {errors.map((e) => (

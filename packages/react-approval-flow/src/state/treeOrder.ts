@@ -103,8 +103,7 @@ export function nodeInsertionPoint(flow: Flow, selectedId: string | null, kind: 
 }
 
 export type StepInsertion =
-  | { readonly type: 'step'; readonly at: StepPath }
-  | { readonly type: 'newStage'; readonly at: NodePath };
+  { readonly type: 'step'; readonly at: StepPath } | { readonly type: 'newStage'; readonly at: NodePath };
 
 /** Where a step added by click should go: after the selected step, into the selected stage, or into a new stage. */
 export function stepInsertionPoint(flow: Flow, selectedId: string | null): StepInsertion | null {

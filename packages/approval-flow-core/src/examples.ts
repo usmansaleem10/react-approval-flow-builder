@@ -71,7 +71,11 @@ export function createPurchaseOrderFlow(): Flow {
                     slaMinutes: 2880,
                     allowIncrease: true,
                   }),
-                  createNotificationStep({ caption: 'Notify procurement', channel: 'in_app', to: ['procurement_team'] }),
+                  createNotificationStep({
+                    caption: 'Notify procurement',
+                    channel: 'in_app',
+                    to: ['procurement_team'],
+                  }),
                 ],
               }),
             ],

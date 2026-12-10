@@ -18,10 +18,18 @@ describe('factories', () => {
     expect(createNode('stage')).toMatchObject({ kind: 'stage', title: 'New stage', steps: [] });
     expect(createNode('end')).toMatchObject({ kind: 'end' });
     expect(createNode('decision')).toMatchObject({ kind: 'decision' });
-    expect(createStep('approval')).toMatchObject({ kind: 'approval', slaMinutes: DEFAULT_SLA_MINUTES, minApprovals: 1 });
+    expect(createStep('approval')).toMatchObject({
+      kind: 'approval',
+      slaMinutes: DEFAULT_SLA_MINUTES,
+      minApprovals: 1,
+    });
     expect(createStep('notification')).toMatchObject({ kind: 'notification', channel: 'email' });
     expect(createStep('task')).toMatchObject({ kind: 'task' });
-    expect(createCustomStep('sign', { data: { signer: 'cfo' } })).toMatchObject({ kind: 'custom', type: 'sign', caption: 'sign' });
+    expect(createCustomStep('sign', { data: { signer: 'cfo' } })).toMatchObject({
+      kind: 'custom',
+      type: 'sign',
+      caption: 'sign',
+    });
     expect(createStep('task').id).not.toBe(createStep('task').id);
     expect(createFlow()).toMatchObject({ name: 'Untitled flow', nodes: [] });
   });

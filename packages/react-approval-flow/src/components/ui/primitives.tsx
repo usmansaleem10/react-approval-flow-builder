@@ -14,7 +14,8 @@ import { useConfig } from '../../state/context.js';
 import { cn } from './cn.js';
 import { CloseIcon } from './icons.js';
 
-const focusRing = 'raf:outline-none raf:focus-visible:ring-2 raf:focus-visible:ring-ring raf:focus-visible:ring-offset-1 raf:focus-visible:ring-offset-background';
+const focusRing =
+  'raf:outline-none raf:focus-visible:ring-2 raf:focus-visible:ring-ring raf:focus-visible:ring-offset-1 raf:focus-visible:ring-offset-background';
 /** 44px hit area on coarse pointers (touch). */
 export const touchTarget = 'raf:coarse:min-h-11 raf:coarse:min-w-11';
 
@@ -22,7 +23,15 @@ export const touchTarget = 'raf:coarse:min-h-11 raf:coarse:min-w-11';
 // Tooltip
 // ---------------------------------------------------------------------------
 
-export function Tooltip({ content, children, side = 'top' }: { content: ReactNode; children: ReactNode; side?: 'top' | 'bottom' | 'left' | 'right' }) {
+export function Tooltip({
+  content,
+  children,
+  side = 'top',
+}: {
+  content: ReactNode;
+  children: ReactNode;
+  side?: 'top' | 'bottom' | 'left' | 'right';
+}) {
   const { portalContainer } = useConfig();
   return (
     <RTooltip.Root>
@@ -31,7 +40,7 @@ export function Tooltip({ content, children, side = 'top' }: { content: ReactNod
         <RTooltip.Content
           side={side}
           sideOffset={6}
-          className="raf:z-50 raf:rounded-md raf:bg-foreground raf:px-2 raf:py-1 raf:text-xs raf:font-medium raf:text-background raf:shadow-pop raf:animate-[raf-fade-in_150ms_ease-out]"
+          className="raf:z-50 raf:animate-[raf-fade-in_150ms_ease-out] raf:rounded-md raf:bg-foreground raf:px-2 raf:py-1 raf:text-xs raf:font-medium raf:text-background raf:shadow-pop"
         >
           {content}
         </RTooltip.Content>
@@ -58,7 +67,13 @@ export interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
   readonly size?: 'sm' | 'md';
 }
 
-export function Button({ variant = 'secondary', size = 'md', className, type = 'button', ...props }: ButtonProps & { ref?: React.Ref<HTMLButtonElement> }) {
+export function Button({
+  variant = 'secondary',
+  size = 'md',
+  className,
+  type = 'button',
+  ...props
+}: ButtonProps & { ref?: React.Ref<HTMLButtonElement> }) {
   return (
     <button
       type={type}
@@ -84,7 +99,15 @@ export interface IconButtonProps extends ButtonHTMLAttributes<HTMLButtonElement>
   readonly ref?: React.Ref<HTMLButtonElement>;
 }
 
-export function IconButton({ label, children, size = 'md', className, tooltip = true, type = 'button', ...props }: IconButtonProps) {
+export function IconButton({
+  label,
+  children,
+  size = 'md',
+  className,
+  tooltip = true,
+  type = 'button',
+  ...props
+}: IconButtonProps) {
   const button = (
     <button
       type={type}
@@ -143,7 +166,7 @@ export function Menu({
           sideOffset={6}
           aria-label={label}
           className={cn(
-            'raf:z-50 raf:min-w-44 raf:rounded-lg raf:border raf:border-border raf:bg-popover raf:p-1 raf:text-popover-foreground raf:shadow-pop raf:origin-(--radix-dropdown-menu-content-transform-origin) raf:animate-[raf-pop-in_160ms_var(--raf-ease,ease-out)]',
+            'raf:z-50 raf:min-w-44 raf:origin-(--radix-dropdown-menu-content-transform-origin) raf:animate-[raf-pop-in_160ms_var(--raf-ease,ease-out)] raf:rounded-lg raf:border raf:border-border raf:bg-popover raf:p-1 raf:text-popover-foreground raf:shadow-pop',
             classNames.dialog,
           )}
           onClick={(e) => e.stopPropagation()}
@@ -157,7 +180,7 @@ export function Menu({
                 disabled={item.disabled ?? false}
                 onSelect={item.onSelect}
                 className={cn(
-                  'raf:flex raf:cursor-pointer raf:items-start raf:gap-2 raf:rounded-md raf:px-2 raf:py-1.5 raf:text-sm raf:outline-none raf:select-none raf:data-highlighted:bg-accent raf:data-highlighted:text-accent-foreground raf:data-disabled:cursor-not-allowed raf:data-disabled:opacity-45',
+                  'raf:flex raf:cursor-pointer raf:items-start raf:gap-2 raf:rounded-md raf:px-2 raf:py-1.5 raf:text-sm raf:outline-none raf:select-none raf:data-disabled:cursor-not-allowed raf:data-disabled:opacity-45 raf:data-highlighted:bg-accent raf:data-highlighted:text-accent-foreground',
                   touchTarget,
                   item.danger && 'raf:text-danger raf:data-highlighted:text-danger',
                 )}
@@ -165,7 +188,9 @@ export function Menu({
                 {item.icon ? <span className="raf:mt-0.5 raf:text-muted-foreground">{item.icon}</span> : null}
                 <span className="raf:flex raf:flex-col">
                   <span>{item.label}</span>
-                  {item.description ? <span className="raf:text-xs raf:text-muted-foreground">{item.description}</span> : null}
+                  {item.description ? (
+                    <span className="raf:text-xs raf:text-muted-foreground">{item.description}</span>
+                  ) : null}
                 </span>
               </DropdownMenu.Item>
             ),
@@ -223,12 +248,17 @@ export function describedBy(id: string, error: unknown, hint: unknown): Record<s
   };
 }
 
-export function Input({ className, ...props }: InputHTMLAttributes<HTMLInputElement> & { ref?: React.Ref<HTMLInputElement> }) {
+export function Input({
+  className,
+  ...props
+}: InputHTMLAttributes<HTMLInputElement> & { ref?: React.Ref<HTMLInputElement> }) {
   return <input className={cn(controlBase, 'raf:h-8', touchTarget, className)} {...props} />;
 }
 
 export function Textarea({ className, ...props }: TextareaHTMLAttributes<HTMLTextAreaElement>) {
-  return <textarea className={cn(controlBase, 'raf:min-h-40 raf:py-2 raf:font-mono raf:text-xs', className)} {...props} />;
+  return (
+    <textarea className={cn(controlBase, 'raf:min-h-40 raf:py-2 raf:font-mono raf:text-xs', className)} {...props} />
+  );
 }
 
 export function Select({ className, children, ...props }: SelectHTMLAttributes<HTMLSelectElement>) {
@@ -337,7 +367,7 @@ export function Dialog({
   return (
     <RDialog.Root open={open} onOpenChange={onOpenChange}>
       <RDialog.Portal container={portalContainer}>
-        <RDialog.Overlay className="raf:fixed raf:inset-0 raf:z-40 raf:bg-foreground/25 raf:backdrop-blur-[2px] raf:animate-[raf-fade-in_150ms_ease-out]" />
+        <RDialog.Overlay className="raf:fixed raf:inset-0 raf:z-40 raf:animate-[raf-fade-in_150ms_ease-out] raf:bg-foreground/25 raf:backdrop-blur-[2px]" />
         <RDialog.Content
           className={cn(
             'raf:fixed raf:top-1/2 raf:left-1/2 raf:z-50 raf:flex raf:max-h-[85vh] raf:w-[min(40rem,calc(100vw-2rem))] raf:-translate-x-1/2 raf:-translate-y-1/2 raf:flex-col raf:gap-4 raf:rounded-xl raf:border raf:border-border raf:bg-popover raf:p-5 raf:text-popover-foreground raf:shadow-pop raf:outline-none',
@@ -348,7 +378,9 @@ export function Dialog({
             <div className="raf:flex raf:flex-col raf:gap-1">
               <RDialog.Title className="raf:text-base raf:font-semibold">{title}</RDialog.Title>
               {description ? (
-                <RDialog.Description className="raf:text-sm raf:text-muted-foreground">{description}</RDialog.Description>
+                <RDialog.Description className="raf:text-sm raf:text-muted-foreground">
+                  {description}
+                </RDialog.Description>
               ) : (
                 <RDialog.Description className="raf:sr-only">{title}</RDialog.Description>
               )}
@@ -367,7 +399,11 @@ export function Dialog({
   );
 }
 
-export function Badge({ tone = 'neutral', className, ...props }: ComponentProps<'span'> & { tone?: 'neutral' | 'warning' | 'danger' | 'success' | 'primary' }) {
+export function Badge({
+  tone = 'neutral',
+  className,
+  ...props
+}: ComponentProps<'span'> & { tone?: 'neutral' | 'warning' | 'danger' | 'success' | 'primary' }) {
   const tones = {
     neutral: 'raf:bg-muted raf:text-muted-foreground',
     warning: 'raf:bg-warning/15 raf:text-warning',
@@ -377,7 +413,11 @@ export function Badge({ tone = 'neutral', className, ...props }: ComponentProps<
   } as const;
   return (
     <span
-      className={cn('raf:inline-flex raf:items-center raf:gap-1 raf:rounded-full raf:px-1.5 raf:py-0.5 raf:text-[11px] raf:leading-none raf:font-medium raf:whitespace-nowrap', tones[tone], className)}
+      className={cn(
+        'raf:inline-flex raf:items-center raf:gap-1 raf:rounded-full raf:px-1.5 raf:py-0.5 raf:text-[11px] raf:leading-none raf:font-medium raf:whitespace-nowrap',
+        tones[tone],
+        className,
+      )}
       {...props}
     />
   );

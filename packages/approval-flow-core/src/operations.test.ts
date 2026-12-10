@@ -22,20 +22,9 @@ import {
   updateSequence,
   updateStep,
 } from './operations.js';
-import {
-  approval,
-  between,
-  branch,
-  decision,
-  end,
-  flowOf,
-  ids,
-  notify,
-  sampleFlow,
-  stage,
-} from './test/fixtures.js';
+import { approval, between, branch, decision, end, flowOf, ids, notify, sampleFlow, stage } from './test/fixtures.js';
 import { getSequence, getStage } from './tree.js';
-import type { ApprovalStep, StageNode } from './types.js';
+import type { ApprovalStep, DecisionNode, StageNode } from './types.js';
 
 const deepFreeze = <T>(value: T): T => {
   if (value && typeof value === 'object') {
@@ -83,7 +72,10 @@ describe('canInsertNode', () => {
     const flow = sampleFlow();
     expect(canInsertNode(flow, [0], 'stage')).toEqual({ ok: true });
     expect(canInsertNode(flow, [0], 'end')).toMatchObject({ ok: false });
-    expect(canInsertNode(flow, [1, 1, 2], 'decision')).toMatchObject({ ok: false, reason: 'Nothing can follow an End.' });
+    expect(canInsertNode(flow, [1, 1, 2], 'decision')).toMatchObject({
+      ok: false,
+      reason: 'Nothing can follow an End.',
+    });
     expect(canInsertNode(flow, [1, 1, 1], 'stage')).toEqual({ ok: true });
     expect(canInsertNode(flow, [0, 0, 0], 'stage')).toMatchObject({ ok: false });
     expect(canInsertNode(flow, [8], 'stage')).toMatchObject({ ok: false });
@@ -205,8 +197,16 @@ describe('steps', () => {
 
   it('reorders within a stage using pre-move gaps', () => {
     const flow = deepFreeze(flowOf(stage('S', [approval('a'), approval('b'), approval('c')])));
-    expect(ids(getStage(moveStep(flow, { stage: [0], index: 0 }, { stage: [0], index: 3 }), [0]).steps)).toEqual(['b', 'c', 'a']);
-    expect(ids(getStage(moveStep(flow, { stage: [0], index: 2 }, { stage: [0], index: 0 }), [0]).steps)).toEqual(['c', 'a', 'b']);
+    expect(ids(getStage(moveStep(flow, { stage: [0], index: 0 }, { stage: [0], index: 3 }), [0]).steps)).toEqual([
+      'b',
+      'c',
+      'a',
+    ]);
+    expect(ids(getStage(moveStep(flow, { stage: [0], index: 2 }, { stage: [0], index: 0 }), [0]).steps)).toEqual([
+      'c',
+      'a',
+      'b',
+    ]);
     expect(moveStep(flow, { stage: [0], index: 1 }, { stage: [0], index: 2 })).toBe(flow);
     expect(moveStep(flow, { stage: [0], index: 1 }, { stage: [0], index: 1 })).toBe(flow);
   });
@@ -235,23 +235,27 @@ describe('steps', () => {
 describe('branches', () => {
   it('adds a branch before the default branch by default', () => {
     const next = addBranch(frozenSample(), [1], branch('NEW', between(5000, 9000)));
-    expect(ids((next.nodes[1] as { branches: { id: string }[] }).branches)).toEqual(['B1', 'NEW', 'B2']);
+    expect(ids((next.nodes[1] as DecisionNode).branches)).toEqual(['B1', 'NEW', 'B2']);
   });
 
   it('adds a branch at an explicit index or the end when no default exists', () => {
     const flow = deepFreeze(flowOf(decision('D', [branch('a', between(0, 1)), branch('b', between(1, 2))])));
-    expect(ids((addBranch(flow, [0], branch('c', null)).nodes[0] as { branches: { id: string }[] }).branches)).toEqual(['a', 'b', 'c']);
-    expect(ids((addBranch(flow, [0], branch('c', null), 0).nodes[0] as { branches: { id: string }[] }).branches)).toEqual(['c', 'a', 'b']);
+    expect(ids((addBranch(flow, [0], branch('c', null)).nodes[0] as DecisionNode).branches)).toEqual(['a', 'b', 'c']);
+    expect(ids((addBranch(flow, [0], branch('c', null), 0).nodes[0] as DecisionNode).branches)).toEqual([
+      'c',
+      'a',
+      'b',
+    ]);
   });
 
   it('removes and reorders branches', () => {
     const flow = frozenSample();
     const removed = removeBranch(flow, [1], 0);
-    expect(ids((removed.nodes[1] as { branches: { id: string }[] }).branches)).toEqual(['B2']);
+    expect(ids((removed.nodes[1] as DecisionNode).branches)).toEqual(['B2']);
     const moved = moveBranch(flow, [1], 0, 2);
-    expect(ids((moved.nodes[1] as { branches: { id: string }[] }).branches)).toEqual(['B2', 'B1']);
+    expect(ids((moved.nodes[1] as DecisionNode).branches)).toEqual(['B2', 'B1']);
     const movedBack = moveBranch(moved, [1], 1, 0);
-    expect(ids((movedBack.nodes[1] as { branches: { id: string }[] }).branches)).toEqual(['B1', 'B2']);
+    expect(ids((movedBack.nodes[1] as DecisionNode).branches)).toEqual(['B1', 'B2']);
     expect(moveBranch(flow, [1], 0, 1)).toBe(flow);
     expect(() => moveBranch(flow, [1], 5, 0)).toThrow(/No branch/);
     expect(() => removeBranch(flow, [1], 5)).toThrow(/No branch/);
@@ -260,14 +264,14 @@ describe('branches', () => {
 
   it('updates a branch by id', () => {
     const next = updateBranch(frozenSample(), 'B1', (b) => ({ ...b, label: 'Small' }));
-    expect((next.nodes[1] as { branches: { label: string }[] }).branches[0]?.label).toBe('Small');
+    expect((next.nodes[1] as DecisionNode).branches[0]?.label).toBe('Small');
     expect(() => updateBranch(frozenSample(), 'B1', (b) => ({ ...b, id: 'x' }))).toThrow(/branch id/);
     expect(() => updateBranch(frozenSample(), 'S1', (b) => b)).toThrow(/No branch/);
   });
 
   it('moves the default flag so exactly one branch is the default', () => {
     const next = setDefaultBranch(frozenSample(), 'B1', between(5000, 10000));
-    const [b1, b2] = (next.nodes[1] as { branches: { condition: unknown }[] }).branches;
+    const [b1, b2] = (next.nodes[1] as DecisionNode).branches;
     expect(b1?.condition).toBeNull();
     expect(b2?.condition).toEqual(between(5000, 10000));
     expect(() => setDefaultBranch(frozenSample(), 'S1', null)).toThrow(/No branch/);
@@ -279,7 +283,7 @@ describe('removeById / meta / updateSequence', () => {
     const flow = frozenSample();
     expect(ids(removeById(flow, 'D1').nodes)).toEqual(['S1', 'S4']);
     expect(ids(getStage(removeById(flow, 'S4.n'), [2]).steps)).toEqual(['S4.a']);
-    expect((removeById(flow, 'B1').nodes[1] as { branches: unknown[] }).branches).toHaveLength(1);
+    expect((removeById(flow, 'B1').nodes[1] as DecisionNode).branches).toHaveLength(1);
     expect(removeById(flow, 'missing')).toBe(flow);
   });
 

@@ -12,7 +12,13 @@ export function useOwnIssues(id: string): readonly ValidationIssue[] {
 }
 
 /** A compact warning badge with the issue messages in a tooltip. Renders nothing when there are none. */
-export function IssueBadge({ issues, className }: { readonly issues: readonly ValidationIssue[]; readonly className?: string }) {
+export function IssueBadge({
+  issues,
+  className,
+}: {
+  readonly issues: readonly ValidationIssue[];
+  readonly className?: string;
+}) {
   const { config } = useEditor();
   if (issues.length === 0) return null;
   const hasError = issues.some((i) => i.severity === 'error');

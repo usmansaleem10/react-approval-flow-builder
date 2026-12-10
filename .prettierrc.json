@@ -1,8 +1,14 @@
 {
   "singleQuote": true,
-  "printWidth": 100,
+  "printWidth": 120,
   "trailingComma": "all",
   "plugins": ["prettier-plugin-tailwindcss"],
-  "tailwindStylesheet": "./src/styles.css",
-  "tailwindFunctions": ["cn"]
+  "tailwindFunctions": ["cn"],
+  "overrides": [
+    {
+      "files": "packages/react-approval-flow/**",
+      "options": { "tailwindStylesheet": "./packages/react-approval-flow/src/styles.css" }
+    },
+    { "files": "apps/demo/**", "options": { "tailwindStylesheet": "./apps/demo/src/demo.css" } }
+  ]
 }

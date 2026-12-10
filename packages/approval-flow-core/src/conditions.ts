@@ -10,7 +10,7 @@ export const AMOUNT_FIELD = 'amount';
 
 /** The amount range a condition selects, or `null` if it is not an amount range condition. */
 export function amountRange(condition: Condition | null): AmountRange | null {
-  if (!condition || condition.field !== AMOUNT_FIELD) return null;
+  if (condition?.field !== AMOUNT_FIELD) return null;
   switch (condition.op) {
     case 'between':
       return { min: condition.value.min, max: condition.value.max };

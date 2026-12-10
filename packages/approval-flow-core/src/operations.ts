@@ -74,11 +74,7 @@ function updateSequenceIn(seq: Sequence, path: SequencePath, fn: (seq: Sequence)
 }
 
 /** Replaces the sequence at `path` with `fn(sequence)`. */
-export function updateSequence(
-  flow: Flow,
-  path: SequencePath,
-  fn: (seq: Sequence) => Sequence,
-): Flow {
+export function updateSequence(flow: Flow, path: SequencePath, fn: (seq: Sequence) => Sequence): Flow {
   getSequence(flow, path); // validates the path with a precise error
   return { ...flow, nodes: updateSequenceIn(flow.nodes, path, fn) };
 }
@@ -87,7 +83,8 @@ function updateNodeAt(flow: Flow, path: NodePath, fn: (node: FlowNode) => FlowNo
   const index = indexOf(path);
   getNode(flow, path);
   return updateSequence(flow, sequenceOf(path), (seq) => {
-    const node = seq[index] as FlowNode;
+    const node = seq[index];
+    if (!node) throw new FlowOperationError('INVALID_PATH', `No node at index ${index}`);
     const next = fn(node);
     if (next.kind !== node.kind || next.id !== node.id) {
       throw new FlowOperationError('KIND_CHANGED', 'An update may not change a node kind or id');
@@ -189,11 +186,7 @@ export function moveNode(flow: Flow, from: NodePath, to: NodePath): Flow {
 }
 
 /** Replaces a node by id. The updater must keep the node's kind and id. */
-export function updateNode<N extends FlowNode>(
-  flow: Flow,
-  id: string,
-  updater: (node: N) => N,
-): Flow {
+export function updateNode<N extends FlowNode>(flow: Flow, id: string, updater: (node: N) => N): Flow {
   const loc = locate(flow, id);
   if (loc?.kind !== 'node') throw new FlowOperationError('NOT_FOUND', `No node with id ${id}`);
   return updateNodeAt(flow, loc.path, (node) => updater(node as N));
@@ -335,4 +328,3 @@ export function removeById(flow: Flow, id: string): Flow {
 export function updateFlowMeta(flow: Flow, meta: Partial<Pick<Flow, 'name' | 'documentType'>>): Flow {
   return { ...flow, ...meta };
 }
-

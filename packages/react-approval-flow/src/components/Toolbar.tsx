@@ -6,7 +6,18 @@ import { itemName } from '../state/describe.js';
 import { canRedo, canUndo } from '../state/history.js';
 import { ExportBandsDialog, ExportJsonDialog, ImportDialog } from './dialogs/Dialogs.js';
 import { cn } from './ui/cn.js';
-import { AlertIcon, CheckIcon, DownloadIcon, FitIcon, LayersIcon, RedoIcon, UndoIcon, UploadIcon, ZoomInIcon, ZoomOutIcon } from './ui/icons.js';
+import {
+  AlertIcon,
+  CheckIcon,
+  DownloadIcon,
+  FitIcon,
+  LayersIcon,
+  RedoIcon,
+  UndoIcon,
+  UploadIcon,
+  ZoomInIcon,
+  ZoomOutIcon,
+} from './ui/icons.js';
 import { Button, IconButton, touchTarget } from './ui/primitives.js';
 
 export const ZOOM_MIN = 0.5;
@@ -35,7 +46,10 @@ export function Toolbar({ onZoom, onFit, end }: ToolbarProps) {
     <div
       role="toolbar"
       aria-label={labels.toolbar}
-      className={cn('raf:flex raf:h-12 raf:shrink-0 raf:items-center raf:gap-1 raf:border-b raf:border-border raf:bg-background raf:px-3', classNames.toolbar)}
+      className={cn(
+        'raf:flex raf:h-12 raf:shrink-0 raf:items-center raf:gap-1 raf:border-b raf:border-border raf:bg-background raf:px-3',
+        classNames.toolbar,
+      )}
     >
       <label className="raf:sr-only" htmlFor="raf-flow-name">
         {labels.flowName}
@@ -51,10 +65,18 @@ export function Toolbar({ onZoom, onFit, end }: ToolbarProps) {
         style={{ width: `${Math.max(flow.name.length, 10) + 3}ch` }}
       />
       <Divider />
-      <IconButton label={`${labels.undo} (${mod}Z)`} disabled={!canUndo(state.history)} onClick={() => dispatch({ type: 'undo' })}>
+      <IconButton
+        label={`${labels.undo} (${mod}Z)`}
+        disabled={!canUndo(state.history)}
+        onClick={() => dispatch({ type: 'undo' })}
+      >
         <UndoIcon />
       </IconButton>
-      <IconButton label={`${labels.redo} (${mod}Shift+Z)`} disabled={!canRedo(state.history)} onClick={() => dispatch({ type: 'redo' })}>
+      <IconButton
+        label={`${labels.redo} (${mod}Shift+Z)`}
+        disabled={!canRedo(state.history)}
+        onClick={() => dispatch({ type: 'redo' })}
+      >
         <RedoIcon />
       </IconButton>
       <Divider />
@@ -65,7 +87,10 @@ export function Toolbar({ onZoom, onFit, end }: ToolbarProps) {
         type="button"
         onClick={() => onZoom(1)}
         aria-label={labels.zoomLevel(percent)}
-        className={cn('raf:h-8 raf:w-12 raf:rounded-md raf:text-xs raf:font-medium raf:text-muted-foreground raf:tabular-nums raf:hover:bg-accent', touchTarget)}
+        className={cn(
+          'raf:h-8 raf:w-12 raf:rounded-md raf:text-xs raf:font-medium raf:text-muted-foreground raf:tabular-nums raf:hover:bg-accent',
+          touchTarget,
+        )}
       >
         {percent}%
       </button>
@@ -91,7 +116,11 @@ export function Toolbar({ onZoom, onFit, end }: ToolbarProps) {
               data-raf-issue-count={issues.length}
               className={cn(
                 'raf:rounded-full raf:px-1.5 raf:text-[11px] raf:leading-5 raf:font-semibold raf:tabular-nums',
-                issues.length === 0 ? 'raf:bg-success/15 raf:text-success' : errorCount > 0 ? 'raf:bg-danger/12' : 'raf:bg-warning/15',
+                issues.length === 0
+                  ? 'raf:bg-success/15 raf:text-success'
+                  : errorCount > 0
+                    ? 'raf:bg-danger/12'
+                    : 'raf:bg-warning/15',
               )}
             >
               <span className="raf:sr-only">{labels.issues(issues.length)}</span>
@@ -103,9 +132,11 @@ export function Toolbar({ onZoom, onFit, end }: ToolbarProps) {
           <Popover.Content
             align="start"
             sideOffset={6}
-            className="raf:z-50 raf:flex raf:max-h-[60vh] raf:w-96 raf:flex-col raf:overflow-hidden raf:rounded-xl raf:border raf:border-border raf:bg-popover raf:text-popover-foreground raf:shadow-pop raf:outline-none raf:animate-[raf-pop-in_160ms_ease-out]"
+            className="raf:z-50 raf:flex raf:max-h-[60vh] raf:w-96 raf:animate-[raf-pop-in_160ms_ease-out] raf:flex-col raf:overflow-hidden raf:rounded-xl raf:border raf:border-border raf:bg-popover raf:text-popover-foreground raf:shadow-pop raf:outline-none"
           >
-            <div className="raf:border-b raf:border-border raf:px-3 raf:py-2 raf:text-sm raf:font-semibold">{labels.issues(issues.length)}</div>
+            <div className="raf:border-b raf:border-border raf:px-3 raf:py-2 raf:text-sm raf:font-semibold">
+              {labels.issues(issues.length)}
+            </div>
             {issues.length === 0 ? (
               <p className="raf:flex raf:items-center raf:gap-2 raf:p-3 raf:text-sm raf:text-success">
                 <CheckIcon size={14} />
@@ -122,15 +153,25 @@ export function Toolbar({ onZoom, onFit, end }: ToolbarProps) {
                         dispatch({ type: 'select', id: issue.targetKind === 'flow' ? null : issue.targetId });
                         setIssuesOpen(false);
                       }}
-                      className={cn('raf:flex raf:w-full raf:items-start raf:gap-2 raf:rounded-md raf:px-2 raf:py-2 raf:text-start raf:text-sm raf:hover:bg-accent', touchTarget)}
+                      className={cn(
+                        'raf:flex raf:w-full raf:items-start raf:gap-2 raf:rounded-md raf:px-2 raf:py-2 raf:text-start raf:text-sm raf:hover:bg-accent',
+                        touchTarget,
+                      )}
                     >
-                      <span className={cn('raf:mt-0.5', issue.severity === 'error' ? 'raf:text-danger' : 'raf:text-warning')}>
+                      <span
+                        className={cn(
+                          'raf:mt-0.5',
+                          issue.severity === 'error' ? 'raf:text-danger' : 'raf:text-warning',
+                        )}
+                      >
                         <AlertIcon size={14} />
                       </span>
                       <span className="raf:flex raf:min-w-0 raf:flex-col raf:gap-0.5">
                         <span>{labels.issueMessage(issue)}</span>
                         {issue.targetKind === 'flow' ? null : (
-                          <span className="raf:truncate raf:text-xs raf:text-muted-foreground">{itemName(flow, issue.targetId, labels, registry)}</span>
+                          <span className="raf:truncate raf:text-xs raf:text-muted-foreground">
+                            {itemName(flow, issue.targetId, labels, registry)}
+                          </span>
                         )}
                       </span>
                     </button>

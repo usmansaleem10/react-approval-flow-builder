@@ -1,5 +1,5 @@
 import type { IssueCode, ValidationIssue } from '@usmansaleem10/approval-flow-core';
-import { useEffect, useId, useState } from 'react';
+import { useId, useState } from 'react';
 
 import type { FlowBuilderLabels } from '../../i18n/labels.js';
 import { Field, Input, describedBy } from '../ui/primitives.js';
@@ -25,7 +25,11 @@ export function fieldOf(issue: ValidationIssue): string | null {
 }
 
 /** Message for one field, already localised, or undefined. */
-export function fieldError(issues: readonly ValidationIssue[], field: string, labels: FlowBuilderLabels): string | undefined {
+export function fieldError(
+  issues: readonly ValidationIssue[],
+  field: string,
+  labels: FlowBuilderLabels,
+): string | undefined {
   const issue = issues.find((i) => fieldOf(i) === field);
   return issue ? labels.issueMessage(issue) : undefined;
 }
@@ -90,13 +94,13 @@ export function NumberField({
 }) {
   const id = useId();
   const [draft, setDraft] = useState(value === null ? '' : String(value));
-
-  useEffect(() => {
+  const [synced, setSynced] = useState(value);
+  // When the value changes from outside (undo, another field), show it, unless the draft already means it.
+  if (value !== synced) {
+    setSynced(value);
     const parsed = draft.trim() === '' ? null : Number(draft);
     if (parsed !== value) setDraft(value === null ? '' : String(value));
-    // Only resync when the value changes from outside (undo, another field).
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [value]);
+  }
 
   return (
     <Field label={label} htmlFor={id} error={error} hint={hint}>

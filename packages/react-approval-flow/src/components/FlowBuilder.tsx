@@ -7,6 +7,7 @@ import {
   type Ref,
   useCallback,
   useEffect,
+  useEffectEvent,
   useImperativeHandle,
   useMemo,
   useReducer,
@@ -100,7 +101,9 @@ export function FlowBuilder(props: FlowBuilderProps) {
   const theme = useMemo(() => ({ ...themeContext.theme, ...props.theme }), [themeContext.theme, props.theme]);
   const scheme = useResolvedScheme(colorScheme);
 
-  const [state, dispatch] = useReducer(editorReducer, defaultFlow, (flow) => createEditorState(flow ?? createEmptyFlow()));
+  const [state, dispatch] = useReducer(editorReducer, defaultFlow, (flow) =>
+    createEditorState(flow ?? createEmptyFlow()),
+  );
   const flow = state.history.present;
   const [zoom, setZoom] = useState(1);
   const [portalContainer, setPortalContainer] = useState<HTMLElement | null>(null);
@@ -115,13 +118,12 @@ export function FlowBuilder(props: FlowBuilderProps) {
   const issues = useMemo(() => validate(flow, { format, customSteps: registry.validators }), [flow, format, registry]);
   const issuesById = useMemo(() => issuesByNode(issues), [issues]);
 
-  // Report changes after commit, never during render.
-  const onChangeRef = useRef(onChange);
-  onChangeRef.current = onChange;
-  const firstFlow = useRef(flow);
+  // Report changes after commit, never during render; the initial flow is not a change.
+  const emitChange = useEffectEvent((next: Flow) => onChange?.(next));
+  const [initialFlow] = useState(flow);
   useEffect(() => {
-    if (flow !== firstFlow.current) onChangeRef.current?.(flow);
-  }, [flow]);
+    if (flow !== initialFlow) emitChange(flow);
+  }, [flow, initialFlow]);
 
   useImperativeHandle(
     ref,
@@ -136,11 +138,13 @@ export function FlowBuilder(props: FlowBuilderProps) {
 
   const announce = useCallback((message: string) => {
     // Re-announce identical messages by toggling a zero-width suffix.
-    setAnnouncement((previous) => (previous === message ? `${message}​` : message));
+    setAnnouncement((previous) => (previous === message ? `${message}\u200b` : message));
   }, []);
 
   const focusInspector = useCallback(() => {
-    const target = inspectorRef.current?.querySelector<HTMLElement>('[data-raf-autofocus], input, select, textarea, button');
+    const target = inspectorRef.current?.querySelector<HTMLElement>(
+      '[data-raf-autofocus], input, select, textarea, button',
+    );
     target?.focus();
   }, []);
 
@@ -156,7 +160,7 @@ export function FlowBuilder(props: FlowBuilderProps) {
       if (width <= 0 || height <= 0) return;
       const byWidth = scroller.clientWidth / width;
       setZoom(clampZoom(widthOnly ? Math.min(1, byWidth) : Math.min(byWidth, scroller.clientHeight / height)));
-      scroller.scrollTo?.({ top: 0, left: 0 });
+      scroller.scrollTo({ top: 0, left: 0 });
     },
     [zoom],
   );

@@ -78,10 +78,7 @@ describe('toAmountBands', () => {
   it('prepends stages before the decision and appends stages after it unless a branch ends', () => {
     const flow = flowOf(
       stage('pre', [manager]),
-      decision('D', [
-        branch('low', between(0, 1000), [end('E')]),
-        branch('high', null, [stage('S', [finance])]),
-      ]),
+      decision('D', [branch('low', between(0, 1000), [end('E')]), branch('high', null, [stage('S', [finance])])]),
       stage('post', [cfo]),
     );
     const { bands } = bandsOf(flow);
@@ -95,11 +92,9 @@ describe('toAmountBands', () => {
         branch('rest', null, [stage('T', [manager])]),
       ]),
     );
-    expect(bandsOf(flow).bands.map((b) => `${b.amountMin}-${String(b.amountMax)}:${b.steps[0]?.caption ?? ''}`)).toEqual([
-      '0.00-1000.00:Manager',
-      '1000.00-2000.00:Finance',
-      '2000.00-null:Manager',
-    ]);
+    expect(
+      bandsOf(flow).bands.map((b) => `${b.amountMin}-${String(b.amountMax)}:${b.steps[0]?.caption ?? ''}`),
+    ).toEqual(['0.00-1000.00:Manager', '1000.00-2000.00:Finance', '2000.00-null:Manager']);
   });
 
   it('drops a default branch that covers nothing', () => {
@@ -126,7 +121,9 @@ describe('toAmountBands', () => {
       expect(toAmountBands(flowOf(d(), d()))).toMatchObject({ ok: false, error: { code: 'MULTIPLE_DECISIONS' } });
     });
     it('NOT_AN_AMOUNT_DECISION', () => {
-      const flow = flowOf(decision('D', [branch('a', { field: 'priority', op: 'eq', value: 'high' }), branch('b', null)]));
+      const flow = flowOf(
+        decision('D', [branch('a', { field: 'priority', op: 'eq', value: 'high' }), branch('b', null)]),
+      );
       expect(toAmountBands(flow)).toMatchObject({ ok: false, error: { code: 'NOT_AN_AMOUNT_DECISION', nodeId: 'D' } });
     });
     it('NESTED_DECISION in a conditional or default branch', () => {
@@ -238,7 +235,10 @@ describe('fromAmountBands', () => {
     ['gap', [policy.bands[0]!, policy.bands[2]!]],
     ['not from zero', [policy.bands[2]!]],
     ['overlap', [policy.bands[0]!, { ...policy.bands[1]!, amountMin: '400.00' }, policy.bands[2]!]],
-    ['two open ends', [policy.bands[0]!, { ...policy.bands[1]!, amountMin: '500.00', amountMax: null }, policy.bands[2]!]],
+    [
+      'two open ends',
+      [policy.bands[0]!, { ...policy.bands[1]!, amountMin: '500.00', amountMax: null }, policy.bands[2]!],
+    ],
     ['bounded top', [policy.bands[0]!, policy.bands[1]!]],
     ['empty policy', []],
   ])('rejects %s with INVALID_BANDS', (_name, bands) => {

@@ -16,7 +16,11 @@ export default defineConfig({
   projects: [
     {
       name: 'chromium',
-      use: { ...devices['Desktop Chrome'], viewport: { width: 1440, height: 900 }, ...(executablePath ? { launchOptions: { executablePath } } : {}) },
+      use: {
+        ...devices['Desktop Chrome'],
+        viewport: { width: 1440, height: 900 },
+        ...(executablePath ? { launchOptions: { executablePath } } : {}),
+      },
     },
   ],
   webServer: {

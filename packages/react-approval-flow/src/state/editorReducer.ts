@@ -49,10 +49,29 @@ export type EditorAction =
   | { readonly type: 'duplicate'; readonly id: string }
   | { readonly type: 'addBranch'; readonly decisionId: string }
   | { readonly type: 'setDefaultBranch'; readonly id: string }
-  | { readonly type: 'updateNode'; readonly id: string; readonly updater: (node: FlowNode) => FlowNode; readonly field?: string }
-  | { readonly type: 'updateStep'; readonly id: string; readonly updater: (step: Step) => Step; readonly field?: string }
-  | { readonly type: 'updateBranch'; readonly id: string; readonly updater: (branch: Branch) => Branch; readonly field?: string }
-  | { readonly type: 'updateMeta'; readonly patch: Partial<Pick<Flow, 'name' | 'documentType'>>; readonly field?: string }
+  | {
+      readonly type: 'updateNode';
+      readonly id: string;
+      readonly updater: (node: FlowNode) => FlowNode;
+      readonly field?: string;
+    }
+  | {
+      readonly type: 'updateStep';
+      readonly id: string;
+      readonly updater: (step: Step) => Step;
+      readonly field?: string;
+    }
+  | {
+      readonly type: 'updateBranch';
+      readonly id: string;
+      readonly updater: (branch: Branch) => Branch;
+      readonly field?: string;
+    }
+  | {
+      readonly type: 'updateMeta';
+      readonly patch: Partial<Pick<Flow, 'name' | 'documentType'>>;
+      readonly field?: string;
+    }
   | { readonly type: 'replaceFlow'; readonly flow: Flow }
   | { readonly type: 'undo' }
   | { readonly type: 'redo' }
@@ -76,7 +95,12 @@ export function editorReducer(state: EditorState, action: EditorAction): EditorS
   }
 }
 
-function commit(state: EditorState, flow: Flow, selectedId: string | null = state.selectedId, coalesceKey?: string): EditorState {
+function commit(
+  state: EditorState,
+  flow: Flow,
+  selectedId: string | null = state.selectedId,
+  coalesceKey?: string,
+): EditorState {
   const history = push(state.history, flow, { coalesceKey });
   if (history === state.history && selectedId === state.selectedId) return state;
   return { history, selectedId };
@@ -89,11 +113,15 @@ function reduce(state: EditorState, action: EditorAction): EditorState {
       return action.id === state.selectedId ? state : { ...state, selectedId: action.id };
     case 'undo': {
       const history = undo(state.history);
-      return history === state.history ? state : { history, selectedId: keepSelection(history.present, state.selectedId) };
+      return history === state.history
+        ? state
+        : { history, selectedId: keepSelection(history.present, state.selectedId) };
     }
     case 'redo': {
       const history = redo(state.history);
-      return history === state.history ? state : { history, selectedId: keepSelection(history.present, state.selectedId) };
+      return history === state.history
+        ? state
+        : { history, selectedId: keepSelection(history.present, state.selectedId) };
     }
     case 'replaceFlow':
       return commit(state, action.flow, null);
@@ -135,7 +163,10 @@ function reduce(state: EditorState, action: EditorAction): EditorState {
     case 'addBranch': {
       const loc = locate(flow, action.decisionId);
       if (loc?.kind !== 'node' || loc.node.kind !== 'decision') return state;
-      const branch = createBranch({ label: `Branch ${loc.node.branches.length + 1}`, condition: { field: 'amount', op: 'gte', value: 0 } });
+      const branch = createBranch({
+        label: `Branch ${loc.node.branches.length + 1}`,
+        condition: { field: 'amount', op: 'gte', value: 0 },
+      });
       return commit(state, addBranch(flow, loc.path, branch), branch.id);
     }
     case 'setDefaultBranch':
@@ -145,7 +176,12 @@ function reduce(state: EditorState, action: EditorAction): EditorState {
     case 'updateStep':
       return commit(state, updateStep(flow, action.id, action.updater), state.selectedId, key(action.id, action.field));
     case 'updateBranch':
-      return commit(state, updateBranch(flow, action.id, action.updater), state.selectedId, key(action.id, action.field));
+      return commit(
+        state,
+        updateBranch(flow, action.id, action.updater),
+        state.selectedId,
+        key(action.id, action.field),
+      );
     case 'updateMeta':
       return commit(state, updateFlowMeta(flow, action.patch), state.selectedId, key(flow.id, action.field));
   }
@@ -183,7 +219,10 @@ export function nudge(flow: Flow, id: string, direction: -1 | 1): Flow {
       const stages = [...walkNodes(flow.nodes)].filter((v) => v.node.kind === 'stage');
       const neighbour = stages[stages.findIndex((v) => v.node.id === loc.stage.id) + direction];
       if (neighbour?.node.kind !== 'stage') return flow;
-      return moveStep(flow, loc.path, { stage: neighbour.path, index: direction === 1 ? 0 : neighbour.node.steps.length });
+      return moveStep(flow, loc.path, {
+        stage: neighbour.path,
+        index: direction === 1 ? 0 : neighbour.node.steps.length,
+      });
     }
   }
 }

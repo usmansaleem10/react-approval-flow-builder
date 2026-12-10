@@ -9,8 +9,5 @@
     "rootDir": "src",
     "types": []
   },
-  "exclude": [
-    "src/**/*.test.ts",
-    "src/test"
-  ]
+  "exclude": ["src/**/*.test.ts", "src/test"]
 }

@@ -1,5 +1,12 @@
 import { useDroppable } from '@dnd-kit/core';
-import { type NodeKind, type NodePath, canInsertNode, createNode, isNoopNodeMove, locate } from '@usmansaleem10/approval-flow-core';
+import {
+  type NodeKind,
+  type NodePath,
+  canInsertNode,
+  createNode,
+  isNoopNodeMove,
+  locate,
+} from '@usmansaleem10/approval-flow-core';
 
 import { useDragState } from '../../dnd/FlowDndProvider.js';
 import { type DropData, isCompatible, isInsideDragged } from '../../dnd/resolveDrop.js';
@@ -20,7 +27,15 @@ export const slotId = (path: NodePath): string => `slot:${path.join('.')}`;
  * A vertical connector between nodes. It is a drop target for nodes and
  * carries a "+" button that inserts a node by click.
  */
-export function Connector({ path, withinIds, grow = false }: { path: NodePath; withinIds: readonly string[]; grow?: boolean }) {
+export function Connector({
+  path,
+  withinIds,
+  grow = false,
+}: {
+  path: NodePath;
+  withinIds: readonly string[];
+  grow?: boolean;
+}) {
   const { flow, dispatch, config } = useEditor();
   const { labels, classNames } = config;
   const drag = useDragState();
@@ -98,4 +113,3 @@ export function Connector({ path, withinIds, grow = false }: { path: NodePath; w
     </div>
   );
 }
-

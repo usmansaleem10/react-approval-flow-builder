@@ -1,9 +1,4 @@
-import type {
-  ApproverKind,
-  NodeKind,
-  NotificationChannel,
-  ValidationIssue,
-} from '@usmansaleem10/approval-flow-core';
+import type { ApproverKind, NodeKind, NotificationChannel, ValidationIssue } from '@usmansaleem10/approval-flow-core';
 
 import { type DropRejection, dropRejectionMessages } from '../dnd/resolveDrop.js';
 
@@ -189,7 +184,8 @@ export const defaultLabels: FlowBuilderLabels = {
   untitled: 'Untitled',
 
   inspectorEmpty: 'Nothing selected',
-  inspectorEmptyHint: 'Select a stage, step, decision or branch to edit it. Use the arrow keys to move through the flow.',
+  inspectorEmptyHint:
+    'Select a stage, step, decision or branch to edit it. Use the arrow keys to move through the flow.',
   title: 'Title',
   caption: 'Caption',
   label: 'Label',
@@ -251,7 +247,8 @@ export const defaultLabels: FlowBuilderLabels = {
   importFile: 'Choose file',
   importInvalid: 'This is not a valid flow:',
   exportJsonDescription: 'The complete flow definition. Store it, version it, or send it to your workflow engine.',
-  exportBandsDescription: 'The flow as amount bands, for approval engines that run a flat list of bands with ordered approval steps.',
+  exportBandsDescription:
+    'The flow as amount bands, for approval engines that run a flat list of bands with ordered approval steps.',
   bandsUnsupported: 'This flow cannot be expressed as amount bands:',
   bandsSkipped: (n) =>
     n === 1

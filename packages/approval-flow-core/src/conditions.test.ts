@@ -28,7 +28,11 @@ describe('amountRange', () => {
     expect(amountRange({ field: 'amount', op: 'in', value: ['1'] })).toBeNull();
   });
   it('round-trips through conditionForRange', () => {
-    for (const range of [{ min: 0, max: 5 }, { min: 5, max: null }, { min: 5, max: 9 }]) {
+    for (const range of [
+      { min: 0, max: 5 },
+      { min: 5, max: null },
+      { min: 5, max: 9 },
+    ]) {
       expect(amountRange(conditionForRange(range))).toEqual(range);
     }
   });
@@ -42,14 +46,21 @@ describe('analyzeRanges', () => {
   const r = (id: string, min: number, max: number | null) => ({ id, range: { min, max } });
 
   it('accepts a contiguous tiling', () => {
-    expect(analyzeRanges([r('a', 0, 5), r('b', 5, 20), r('c', 20, null)])).toEqual({ overlaps: [], gaps: [], tail: null });
+    expect(analyzeRanges([r('a', 0, 5), r('b', 5, 20), r('c', 20, null)])).toEqual({
+      overlaps: [],
+      gaps: [],
+      tail: null,
+    });
   });
   it('reports the open tail', () => {
     expect(analyzeRanges([r('a', 0, 5), r('b', 5, 20)]).tail).toEqual({ min: 20, max: null });
   });
   it('reports gaps including one from zero', () => {
     const { gaps } = analyzeRanges([r('a', 100, 200), r('b', 300, 400)]);
-    expect(gaps).toEqual([{ min: 0, max: 100 }, { min: 200, max: 300 }]);
+    expect(gaps).toEqual([
+      { min: 0, max: 100 },
+      { min: 200, max: 300 },
+    ]);
   });
   it('reports overlaps pairwise', () => {
     const { overlaps } = analyzeRanges([r('a', 0, 10), r('b', 5, 20), r('c', 8, null)]);
@@ -60,7 +71,9 @@ describe('analyzeRanges', () => {
     ]);
   });
   it('handles two open-ended ranges', () => {
-    expect(analyzeRanges([r('a', 0, null), r('b', 10, null)]).overlaps).toEqual([{ a: 'a', b: 'b', range: { min: 10, max: null } }]);
+    expect(analyzeRanges([r('a', 0, null), r('b', 10, null)]).overlaps).toEqual([
+      { a: 'a', b: 'b', range: { min: 10, max: null } },
+    ]);
   });
   it('ignores empty ranges', () => {
     expect(analyzeRanges([r('a', 5, 5)])).toEqual({ overlaps: [], gaps: [], tail: { min: 0, max: null } });

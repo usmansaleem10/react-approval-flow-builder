@@ -18,24 +18,17 @@ import {
 
 const id = z.string().min(1);
 const field = z.string().min(1);
-const amount = z.number().finite().nonnegative();
+const amount = z.number().nonnegative();
 
 const jsonSchema: z.ZodType<JsonValue> = z.lazy(() =>
-  z.union([
-    z.string(),
-    z.number().finite(),
-    z.boolean(),
-    z.null(),
-    z.array(jsonSchema),
-    z.record(z.string(), jsonSchema),
-  ]),
+  z.union([z.string(), z.number(), z.boolean(), z.null(), z.array(jsonSchema), z.record(z.string(), jsonSchema)]),
 );
 
 export const conditionSchema = z.discriminatedUnion('op', [
   z.object({ field, op: z.literal('between'), value: z.object({ min: amount, max: amount }) }),
-  z.object({ field, op: z.literal('gte'), value: z.number().finite() }),
-  z.object({ field, op: z.literal('lt'), value: z.number().finite() }),
-  z.object({ field, op: z.literal('eq'), value: z.union([z.string(), z.number().finite()]) }),
+  z.object({ field, op: z.literal('gte'), value: z.number() }),
+  z.object({ field, op: z.literal('lt'), value: z.number() }),
+  z.object({ field, op: z.literal('eq'), value: z.union([z.string(), z.number()]) }),
   z.object({ field, op: z.literal('in'), value: z.array(z.string()) }),
 ]);
 
@@ -46,7 +39,7 @@ export const stepSchema = z.discriminatedUnion('kind', [
     caption: z.string(),
     approver: z.object({ kind: z.enum(APPROVER_KINDS), refs: z.array(z.string()) }),
     minApprovals: z.number().int(),
-    slaMinutes: z.number().finite(),
+    slaMinutes: z.number(),
     editableFields: z.array(z.string()),
     allowIncrease: z.boolean(),
   }),
@@ -103,18 +96,17 @@ export const flowSchema = z.object({
   nodes: z.array(nodeSchema),
 });
 
-// Compile-time drift checks between the schema and the hand-written types.
-type Parsed<S extends z.ZodType> = z.output<S>;
-const _conditionMatches = (c: Parsed<typeof conditionSchema>): Condition => c;
-const _stepMatches = (s: Parsed<typeof stepSchema>): Step => s;
-const _flowMatches = (f: Parsed<typeof flowSchema>): Flow => f;
-void _conditionMatches;
-void _stepMatches;
-void _flowMatches;
+// Compile-time drift checks: the build fails if parsed output stops matching the hand-written types.
+type Assert<T extends true> = T;
+type Matches<S extends z.ZodType, T> = z.output<S> extends T ? true : false;
+export type SchemaMatchesTypes = [
+  Assert<Matches<typeof conditionSchema, Condition>>,
+  Assert<Matches<typeof stepSchema, Step>>,
+  Assert<Matches<typeof flowSchema, Flow>>,
+];
 
 export type ParseResult =
-  | { readonly ok: true; readonly flow: Flow }
-  | { readonly ok: false; readonly errors: readonly string[] };
+  { readonly ok: true; readonly flow: Flow } | { readonly ok: false; readonly errors: readonly string[] };
 
 /** Parses unknown input (e.g. `JSON.parse` output) into a {@link Flow}. Never throws. */
 export function parseFlow(input: unknown): ParseResult {

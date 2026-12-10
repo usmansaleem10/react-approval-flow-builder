@@ -28,7 +28,9 @@ export function Inspector({ panelRef }: { readonly panelRef: RefObject<HTMLEleme
   const { flow, state, issuesById, config } = useEditor();
   const { labels, classNames } = config;
   const loc = state.selectedId ? locate(flow, state.selectedId) : null;
-  const ownIssues = loc ? (issuesById.get(state.selectedId ?? '') ?? []).filter((i) => i.targetId === state.selectedId) : [];
+  const ownIssues = loc
+    ? (issuesById.get(state.selectedId ?? '') ?? []).filter((i) => i.targetId === state.selectedId)
+    : [];
   const headingId = useId();
 
   return (
@@ -36,7 +38,10 @@ export function Inspector({ panelRef }: { readonly panelRef: RefObject<HTMLEleme
       ref={panelRef}
       aria-labelledby={headingId}
       data-raf-inspector=""
-      className={cn('raf:flex raf:w-80 raf:shrink-0 raf:flex-col raf:overflow-y-auto raf:border-s raf:border-border raf:bg-background', classNames.inspector)}
+      className={cn(
+        'raf:flex raf:w-80 raf:shrink-0 raf:flex-col raf:overflow-y-auto raf:border-s raf:border-border raf:bg-background',
+        classNames.inspector,
+      )}
     >
       <h2 id={headingId} className="raf:sr-only">
         {labels.inspector}
@@ -54,14 +59,33 @@ export function Inspector({ panelRef }: { readonly panelRef: RefObject<HTMLEleme
   );
 }
 
-function PanelHeader({ icon, tone, kind, title, issues, actions }: { icon: ReactNode; tone: string; kind: string; title: string; issues: readonly ValidationIssue[]; actions?: ReactNode }) {
+function PanelHeader({
+  icon,
+  tone,
+  kind,
+  title,
+  issues,
+  actions,
+}: {
+  icon: ReactNode;
+  tone: string;
+  kind: string;
+  title: string;
+  issues: readonly ValidationIssue[];
+  actions?: ReactNode;
+}) {
   return (
     <div className="raf:flex raf:items-center raf:gap-2.5 raf:border-b raf:border-border raf:px-4 raf:py-3">
-      <span aria-hidden="true" className={cn('raf:grid raf:size-8 raf:shrink-0 raf:place-items-center raf:rounded-lg', tone)}>
+      <span
+        aria-hidden="true"
+        className={cn('raf:grid raf:size-8 raf:shrink-0 raf:place-items-center raf:rounded-lg', tone)}
+      >
         {icon}
       </span>
       <div className="raf:flex raf:min-w-0 raf:flex-1 raf:flex-col">
-        <span className="raf:text-[11px] raf:font-semibold raf:tracking-wide raf:text-muted-foreground raf:uppercase">{kind}</span>
+        <span className="raf:text-[11px] raf:font-semibold raf:tracking-wide raf:text-muted-foreground raf:uppercase">
+          {kind}
+        </span>
         <span className="raf:truncate raf:text-sm raf:font-semibold">{title}</span>
       </div>
       <IssueBadge issues={issues} />
@@ -100,7 +124,12 @@ function Body({ children }: { children: ReactNode }) {
 function DeleteButton({ id }: { id: string }) {
   const { dispatch, config } = useEditor();
   return (
-    <Button variant="ghost" size="sm" className="raf:self-start raf:text-danger raf:hover:bg-danger/10 raf:hover:text-danger" onClick={() => dispatch({ type: 'remove', id })}>
+    <Button
+      variant="ghost"
+      size="sm"
+      className="raf:self-start raf:text-danger raf:hover:bg-danger/10 raf:hover:text-danger"
+      onClick={() => dispatch({ type: 'remove', id })}
+    >
       <TrashIcon size={14} />
       {config.labels.remove}
     </Button>
@@ -113,7 +142,13 @@ function FlowPanel() {
   const flowIssues = issues.filter((i) => i.targetKind === 'flow');
   return (
     <>
-      <PanelHeader icon={<LayersIcon />} tone="raf:bg-muted raf:text-muted-foreground" kind={labels.canvas} title={flow.name || labels.untitled} issues={flowIssues} />
+      <PanelHeader
+        icon={<LayersIcon />}
+        tone="raf:bg-muted raf:text-muted-foreground"
+        kind={labels.canvas}
+        title={flow.name || labels.untitled}
+        issues={flowIssues}
+      />
       <Body>
         <TextField
           label={labels.flowName}
@@ -122,7 +157,11 @@ function FlowPanel() {
           error={fieldError(flowIssues, 'name', labels)}
           onChange={(name) => dispatch({ type: 'updateMeta', patch: { name }, field: 'name' })}
         />
-        <TextField label={labels.documentType} value={flow.documentType} onChange={(documentType) => dispatch({ type: 'updateMeta', patch: { documentType }, field: 'documentType' })} />
+        <TextField
+          label={labels.documentType}
+          value={flow.documentType}
+          onChange={(documentType) => dispatch({ type: 'updateMeta', patch: { documentType }, field: 'documentType' })}
+        />
         <GeneralIssues issues={flowIssues} />
         <div className="raf:rounded-lg raf:border raf:border-dashed raf:border-border raf:p-4 raf:text-center">
           <p className="raf:text-sm raf:font-medium">{labels.inspectorEmpty}</p>
@@ -137,13 +176,24 @@ function NodePanel({ node, issues }: { node: FlowNode; issues: readonly Validati
   const { dispatch, config } = useEditor();
   const { labels } = config;
   const update = <N extends FlowNode>(updater: (n: N) => N, field?: string) =>
-    dispatch({ type: 'updateNode', id: node.id, updater: updater as unknown as (n: FlowNode) => FlowNode, ...(field ? { field } : {}) });
+    dispatch({
+      type: 'updateNode',
+      id: node.id,
+      updater: updater as unknown as (n: FlowNode) => FlowNode,
+      ...(field ? { field } : {}),
+    });
   const titleError = fieldError(issues, 'title', labels);
 
   if (node.kind === 'end') {
     return (
       <>
-        <PanelHeader icon={<EndIcon />} tone="raf:bg-danger/10 raf:text-danger" kind={labels.nodeKind.end} title={labels.end} issues={issues} />
+        <PanelHeader
+          icon={<EndIcon />}
+          tone="raf:bg-danger/10 raf:text-danger"
+          kind={labels.nodeKind.end}
+          title={labels.end}
+          issues={issues}
+        />
         <Body>
           <p className="raf:text-sm raf:text-muted-foreground">{labels.endDescription}</p>
           <GeneralIssues issues={issues} />
@@ -192,14 +242,23 @@ function BranchList({ decision }: { decision: DecisionNode }) {
               onClick={() => dispatch({ type: 'select', id: branch.id })}
               className="raf:flex raf:w-full raf:items-center raf:gap-2 raf:rounded-md raf:border raf:border-border raf:bg-card raf:px-2.5 raf:py-1.5 raf:text-start raf:text-sm raf:hover:bg-accent raf:coarse:min-h-11"
             >
-              <span className="raf:min-w-0 raf:flex-1 raf:truncate raf:font-medium">{branch.label || labels.untitled}</span>
-              <span className="raf:truncate raf:text-xs raf:text-muted-foreground">{describeBranch(branch, decision, format)}</span>
+              <span className="raf:min-w-0 raf:flex-1 raf:truncate raf:font-medium">
+                {branch.label || labels.untitled}
+              </span>
+              <span className="raf:truncate raf:text-xs raf:text-muted-foreground">
+                {describeBranch(branch, decision, format)}
+              </span>
               <IssueBadge issues={(issuesById.get(branch.id) ?? []).filter((i) => i.targetId === branch.id)} />
             </button>
           </li>
         ))}
       </ul>
-      <Button size="sm" variant="secondary" className="raf:self-start" onClick={() => dispatch({ type: 'addBranch', decisionId: decision.id })}>
+      <Button
+        size="sm"
+        variant="secondary"
+        className="raf:self-start"
+        onClick={() => dispatch({ type: 'addBranch', decisionId: decision.id })}
+      >
         <PlusIcon size={12} />
         {labels.addBranch}
       </Button>
@@ -207,7 +266,15 @@ function BranchList({ decision }: { decision: DecisionNode }) {
   );
 }
 
-function BranchPanel({ branch, decision, issues }: { branch: Branch; decision: DecisionNode; issues: readonly ValidationIssue[] }) {
+function BranchPanel({
+  branch,
+  decision,
+  issues,
+}: {
+  branch: Branch;
+  decision: DecisionNode;
+  issues: readonly ValidationIssue[];
+}) {
   const { dispatch, config } = useEditor();
   const { labels, format } = config;
   const update = (updater: (b: Branch) => Branch, field?: string) =>
@@ -215,10 +282,22 @@ function BranchPanel({ branch, decision, issues }: { branch: Branch; decision: D
   const isDefault = branch.condition === null;
   return (
     <>
-      <PanelHeader icon={<DecisionIcon />} tone="raf:bg-accent raf:text-accent-foreground" kind={`${labels.nodeKind.decision}: ${decision.title}`} title={branch.label || labels.untitled} issues={issues} />
+      <PanelHeader
+        icon={<DecisionIcon />}
+        tone="raf:bg-accent raf:text-accent-foreground"
+        kind={`${labels.nodeKind.decision}: ${decision.title}`}
+        title={branch.label || labels.untitled}
+        issues={issues}
+      />
       <Body>
         <GeneralIssues issues={issues} />
-        <TextField label={labels.label} value={branch.label} autoFocusKey="branch" error={fieldError(issues, 'label', labels)} onChange={(label) => update((b) => ({ ...b, label }), 'label')} />
+        <TextField
+          label={labels.label}
+          value={branch.label}
+          autoFocusKey="branch"
+          error={fieldError(issues, 'label', labels)}
+          onChange={(label) => update((b) => ({ ...b, label }), 'label')}
+        />
         <Switch
           label={labels.defaultBranch}
           hint={isDefault ? describeBranch(branch, decision, format) : labels.defaultBranchHint}
@@ -249,7 +328,12 @@ function StepPanel({ step, issues }: { step: Step; issues: readonly ValidationIs
   const { labels, registry, suggestions } = config;
   const kind = registry.get(step);
   const onChange = <S extends Step>(updater: (s: S) => S, field?: string) =>
-    dispatch({ type: 'updateStep', id: step.id, updater: updater as unknown as (s: Step) => Step, ...(field ? { field } : {}) });
+    dispatch({
+      type: 'updateStep',
+      id: step.id,
+      updater: updater as unknown as (s: Step) => Step,
+      ...(field ? { field } : {}),
+    });
   const captionError = fieldError(issues, 'caption', labels);
   const tone = STEP_TONES[step.kind] ?? STEP_TONES.custom ?? '';
   const formProps = { issues, labels, suggestions };
@@ -257,7 +341,9 @@ function StepPanel({ step, issues }: { step: Step; issues: readonly ValidationIs
   let form: ReactNode = null;
   if (kind.Inspector) {
     const Custom = kind.Inspector;
-    form = <Custom step={step} onChange={onChange} labels={labels} issues={issues.map((i) => labels.issueMessage(i))} />;
+    form = (
+      <Custom step={step} onChange={onChange} labels={labels} issues={issues.map((i) => labels.issueMessage(i))} />
+    );
   } else if (step.kind === 'approval') {
     form = <ApprovalForm step={step} onChange={(u, f) => onChange<ApprovalStep>(u, f)} {...formProps} />;
   } else if (step.kind === 'notification') {
@@ -268,10 +354,22 @@ function StepPanel({ step, issues }: { step: Step; issues: readonly ValidationIs
 
   return (
     <>
-      <PanelHeader icon={kind.icon} tone={tone} kind={kind.label} title={step.caption || labels.untitled} issues={issues} />
+      <PanelHeader
+        icon={kind.icon}
+        tone={tone}
+        kind={kind.label}
+        title={step.caption || labels.untitled}
+        issues={issues}
+      />
       <Body>
         <GeneralIssues issues={issues} />
-        <TextField label={labels.caption} value={step.caption} autoFocusKey="step" error={captionError} onChange={(caption) => onChange((s) => ({ ...s, caption }), 'caption')} />
+        <TextField
+          label={labels.caption}
+          value={step.caption}
+          autoFocusKey="step"
+          error={captionError}
+          onChange={(caption) => onChange((s) => ({ ...s, caption }), 'caption')}
+        />
         {form}
         <DeleteButton id={step.id} />
       </Body>

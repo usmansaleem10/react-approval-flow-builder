@@ -22,13 +22,7 @@ export class FlowOperationError extends Error {
 }
 
 export type FlowOperationErrorCode =
-  | 'INVALID_PATH'
-  | 'NOT_A_STAGE'
-  | 'NOT_A_DECISION'
-  | 'NOT_FOUND'
-  | 'END_NOT_LAST'
-  | 'MOVE_INTO_SELF'
-  | 'KIND_CHANGED';
+  'INVALID_PATH' | 'NOT_A_STAGE' | 'NOT_A_DECISION' | 'NOT_FOUND' | 'END_NOT_LAST' | 'MOVE_INTO_SELF' | 'KIND_CHANGED';
 
 // ---------------------------------------------------------------------------
 // Path helpers

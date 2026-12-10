@@ -1,18 +1,7 @@
 import { describe, expect, it } from 'vitest';
 
 import { createLeaveRequestFlow, createPurchaseOrderFlow } from './examples.js';
-import {
-  approval,
-  between,
-  branch,
-  decision,
-  end,
-  flowOf,
-  notify,
-  sampleFlow,
-  stage,
-  task,
-} from './test/fixtures.js';
+import { approval, between, branch, decision, end, flowOf, notify, sampleFlow, stage, task } from './test/fixtures.js';
 import type { CustomStep } from './types.js';
 import { hasErrors, issuesByNode, validate } from './validate.js';
 
@@ -34,9 +23,9 @@ describe('validate', () => {
 
   it('requires at least two branches and exactly one default per decision', () => {
     expect(codes(flowOf(decision('D', [branch('a', null, [stage('S')])])))).toContain('DECISION_TOO_FEW_BRANCHES');
-    expect(codes(flowOf(decision('D', [branch('a', between(0, 5), [stage('S')]), branch('b', between(5, 9))])))).toContain(
-      'DECISION_NO_DEFAULT',
-    );
+    expect(
+      codes(flowOf(decision('D', [branch('a', between(0, 5), [stage('S')]), branch('b', between(5, 9))]))),
+    ).toContain('DECISION_NO_DEFAULT');
     expect(codes(flowOf(decision('D', [branch('a', null, [stage('S')]), branch('b', null)])))).toContain(
       'DECISION_MULTIPLE_DEFAULTS',
     );
@@ -66,7 +55,9 @@ describe('validate', () => {
   });
 
   it('uses singular wording for one user', () => {
-    const flow = flowOf(stage('S', [approval('a', { approver: { kind: 'user_list', refs: ['u1'] }, minApprovals: 2 })]));
+    const flow = flowOf(
+      stage('S', [approval('a', { approver: { kind: 'user_list', refs: ['u1'] }, minApprovals: 2 })]),
+    );
     expect(validate(flow)[0]?.message).toMatch(/only 1 user\.$/);
   });
 
@@ -94,7 +85,9 @@ describe('validate', () => {
       stage('After'),
     );
     expect(codes(allEnd)).toEqual(['UNREACHABLE_AFTER_DECISION']);
-    const nestedEnd = flowOf(decision('D', [branch('a', between(0, 5), [end('E1'), stage('X')]), branch('b', null, [stage('S')])]));
+    const nestedEnd = flowOf(
+      decision('D', [branch('a', between(0, 5), [end('E1'), stage('X')]), branch('b', null, [stage('S')])]),
+    );
     expect(codes(nestedEnd)).toEqual(['END_NOT_LAST']);
   });
 

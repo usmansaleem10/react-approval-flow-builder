@@ -69,7 +69,10 @@ export function DragPreview({ drag, resolution }: { drag: DragData; resolution: 
       <span className="raf:text-muted-foreground/70" aria-hidden="true">
         <GripIcon size={14} />
       </span>
-      <span aria-hidden="true" className={cn('raf:grid raf:size-7 raf:shrink-0 raf:place-items-center raf:rounded-md', tone)}>
+      <span
+        aria-hidden="true"
+        className={cn('raf:grid raf:size-7 raf:shrink-0 raf:place-items-center raf:rounded-md', tone)}
+      >
         {icon}
       </span>
       <span className="raf:flex raf:min-w-0 raf:flex-col">
