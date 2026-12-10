@@ -1,0 +1,35 @@
+/* The demo shell's own Tailwind build. The builder ships its own scoped, prefixed CSS. */
+@import 'tailwindcss';
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --color-shell: oklch(0.985 0.002 250);
+  --color-shell-foreground: oklch(0.21 0.02 260);
+  --color-shell-muted: oklch(0.5 0.02 260);
+  --color-shell-border: oklch(0.91 0.006 250);
+  --color-shell-card: oklch(1 0 0);
+  --color-shell-primary: oklch(0.52 0.16 262);
+}
+
+.dark {
+  --color-shell: oklch(0.17 0.01 260);
+  --color-shell-foreground: oklch(0.95 0.005 260);
+  --color-shell-muted: oklch(0.7 0.015 260);
+  --color-shell-border: oklch(0.3 0.012 260);
+  --color-shell-card: oklch(0.21 0.012 260);
+  --color-shell-primary: oklch(0.6 0.15 262);
+  color-scheme: dark;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  font-family: ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  font-size: 14px;
+  -webkit-font-smoothing: antialiased;
+}

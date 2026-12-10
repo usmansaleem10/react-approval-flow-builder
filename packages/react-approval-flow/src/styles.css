@@ -1,0 +1,345 @@
+/*
+ * @usmansaleem10/react-approval-flow styles
+ *
+ * - Every utility is prefixed (`raf:`) and the Tailwind theme is used by reference only,
+ *   so nothing here collides with a host app's own Tailwind build.
+ * - No preflight: a small reset is scoped to `.raf-root`.
+ * - Every visual value resolves through a public `--raf-*` custom property first,
+ *   then an equivalent shadcn/ui token when the host defines one, then a built-in default.
+ */
+/* Standard Tailwind layer order, declared up front so it holds no matter which stylesheet loads first. */
+@layer theme, base, components, utilities;
+
+@import 'tailwindcss/theme' layer(theme) prefix(raf) theme(reference);
+@import 'tailwindcss/utilities' layer(utilities) prefix(raf);
+@source './';
+@source not './**/*.test.tsx';
+
+@custom-variant dark (&:where([data-raf-scheme='dark'], [data-raf-scheme='dark'] *));
+@custom-variant coarse (@media (pointer: coarse));
+
+@theme inline reference {
+  --color-*: initial;
+  --color-background: var(--raf-c-background);
+  --color-foreground: var(--raf-c-foreground);
+  --color-card: var(--raf-c-card);
+  --color-card-foreground: var(--raf-c-card-foreground);
+  --color-popover: var(--raf-c-popover);
+  --color-popover-foreground: var(--raf-c-popover-foreground);
+  --color-muted: var(--raf-c-muted);
+  --color-muted-foreground: var(--raf-c-muted-foreground);
+  --color-accent: var(--raf-c-accent);
+  --color-accent-foreground: var(--raf-c-accent-foreground);
+  --color-border: var(--raf-c-border);
+  --color-input: var(--raf-c-input);
+  --color-primary: var(--raf-c-primary);
+  --color-primary-foreground: var(--raf-c-primary-foreground);
+  --color-ring: var(--raf-c-ring);
+  --color-success: var(--raf-c-success);
+  --color-warning: var(--raf-c-warning);
+  --color-danger: var(--raf-c-danger);
+  --color-connector: var(--raf-c-connector);
+  --color-canvas: var(--raf-c-canvas);
+  --color-transparent: transparent;
+  --color-current: currentColor;
+
+  --radius-sm: calc(var(--raf-r) - 4px);
+  --radius-md: calc(var(--raf-r) - 2px);
+  --radius-lg: var(--raf-r);
+  --radius-xl: calc(var(--raf-r) + 4px);
+  --radius-full: 9999px;
+
+  --shadow-card: var(--raf-s-card);
+  --shadow-pop: var(--raf-s-pop);
+
+  --font-sans: var(--raf-f-sans);
+  --font-mono: var(--raf-f-mono);
+
+  /* Density scales every spacing utility. */
+  --spacing: calc(0.25rem * var(--raf-density-scale));
+
+  --text-xs: 0.75rem;
+  --text-xs--line-height: 1rem;
+  --text-sm: var(--raf-font-size, 0.875rem);
+  --text-sm--line-height: 1.25rem;
+  --text-base: 1rem;
+  --text-base--line-height: 1.5rem;
+
+  --ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+@layer base {
+  .raf-root {
+    /* Host tokens (shadcn/ui names), resolved once at the root. Set data-raf-host-tokens="off" to ignore them. */
+    --raf-h-background: var(--background);
+    --raf-h-foreground: var(--foreground);
+    --raf-h-card: var(--card);
+    --raf-h-card-foreground: var(--card-foreground);
+    --raf-h-popover: var(--popover);
+    --raf-h-popover-foreground: var(--popover-foreground);
+    --raf-h-muted: var(--muted);
+    --raf-h-muted-foreground: var(--muted-foreground);
+    --raf-h-accent: var(--accent);
+    --raf-h-accent-foreground: var(--accent-foreground);
+    --raf-h-border: var(--border);
+    --raf-h-input: var(--input);
+    --raf-h-primary: var(--primary);
+    --raf-h-primary-foreground: var(--primary-foreground);
+    --raf-h-ring: var(--ring);
+    --raf-h-danger: var(--destructive);
+    --raf-h-radius: var(--radius);
+    --raf-h-font-sans: var(--font-sans);
+
+    /* Built-in light palette. */
+    --raf-d-background: oklch(0.985 0.002 250);
+    --raf-d-foreground: oklch(0.21 0.02 260);
+    --raf-d-card: oklch(1 0 0);
+    --raf-d-card-foreground: oklch(0.21 0.02 260);
+    --raf-d-popover: oklch(1 0 0);
+    --raf-d-popover-foreground: oklch(0.21 0.02 260);
+    --raf-d-muted: oklch(0.965 0.004 250);
+    --raf-d-muted-foreground: oklch(0.5 0.02 260);
+    --raf-d-accent: oklch(0.955 0.01 250);
+    --raf-d-accent-foreground: oklch(0.25 0.03 260);
+    --raf-d-border: oklch(0.91 0.006 250);
+    --raf-d-input: oklch(0.88 0.008 250);
+    --raf-d-primary: oklch(0.52 0.16 262);
+    --raf-d-primary-foreground: oklch(0.985 0.005 260);
+    --raf-d-ring: oklch(0.62 0.15 262);
+    --raf-d-success: oklch(0.58 0.13 155);
+    --raf-d-warning: oklch(0.7 0.15 70);
+    --raf-d-danger: oklch(0.58 0.2 27);
+    --raf-d-canvas: oklch(0.975 0.003 250);
+    --raf-d-shadow-card: 0 1px 2px oklch(0.2 0.02 260 / 0.06), 0 1px 1px oklch(0.2 0.02 260 / 0.04);
+    --raf-d-shadow-pop: 0 10px 30px -8px oklch(0.2 0.02 260 / 0.22), 0 2px 6px oklch(0.2 0.02 260 / 0.08);
+
+    /* Resolved values: explicit --raf-* token, then host token, then built-in default. */
+    --raf-c-background: var(--raf-color-background, var(--raf-h-background, var(--raf-d-background)));
+    --raf-c-foreground: var(--raf-color-foreground, var(--raf-h-foreground, var(--raf-d-foreground)));
+    --raf-c-card: var(--raf-color-card, var(--raf-h-card, var(--raf-d-card)));
+    --raf-c-card-foreground: var(--raf-color-card-foreground, var(--raf-h-card-foreground, var(--raf-d-card-foreground)));
+    --raf-c-popover: var(--raf-color-popover, var(--raf-h-popover, var(--raf-d-popover)));
+    --raf-c-popover-foreground: var(--raf-color-popover-foreground, var(--raf-h-popover-foreground, var(--raf-d-popover-foreground)));
+    --raf-c-muted: var(--raf-color-muted, var(--raf-h-muted, var(--raf-d-muted)));
+    --raf-c-muted-foreground: var(--raf-color-muted-foreground, var(--raf-h-muted-foreground, var(--raf-d-muted-foreground)));
+    --raf-c-accent: var(--raf-color-accent, var(--raf-h-accent, var(--raf-d-accent)));
+    --raf-c-accent-foreground: var(--raf-color-accent-foreground, var(--raf-h-accent-foreground, var(--raf-d-accent-foreground)));
+    --raf-c-border: var(--raf-color-border, var(--raf-h-border, var(--raf-d-border)));
+    --raf-c-input: var(--raf-color-input, var(--raf-h-input, var(--raf-d-input)));
+    --raf-c-primary: var(--raf-color-primary, var(--raf-h-primary, var(--raf-d-primary)));
+    --raf-c-primary-foreground: var(--raf-color-primary-foreground, var(--raf-h-primary-foreground, var(--raf-d-primary-foreground)));
+    --raf-c-ring: var(--raf-color-ring, var(--raf-h-ring, var(--raf-d-ring)));
+    --raf-c-success: var(--raf-color-success, var(--raf-d-success));
+    --raf-c-warning: var(--raf-color-warning, var(--raf-d-warning));
+    --raf-c-danger: var(--raf-color-danger, var(--raf-h-danger, var(--raf-d-danger)));
+    --raf-c-canvas: var(--raf-color-canvas, var(--raf-d-canvas));
+    --raf-c-connector: var(--raf-color-connector, var(--raf-c-border));
+    --raf-r: var(--raf-radius, var(--raf-h-radius, 0.625rem));
+    --raf-s-card: var(--raf-shadow-card, var(--raf-d-shadow-card));
+    --raf-s-pop: var(--raf-shadow-pop, var(--raf-d-shadow-pop));
+    --raf-f-sans: var(
+      --raf-font-sans,
+      var(--raf-h-font-sans, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif)
+    );
+    --raf-f-mono: var(--raf-font-mono, ui-monospace, SFMono-Regular, Menlo, Consolas, monospace);
+    --raf-density-scale: var(--raf-density, 1);
+    --raf-connector-w: var(--raf-connector-width, 1.5px);
+    --raf-connector-len: var(--raf-connector-length, 2.75rem);
+    --raf-stage-w: var(--raf-stage-width, 18rem);
+    --raf-step-h: var(--raf-step-min-height, 2.75rem);
+
+    color-scheme: light;
+    font-family: var(--raf-f-sans);
+    font-size: var(--raf-font-size, 0.875rem);
+    line-height: 1.25rem;
+    color: var(--raf-c-foreground);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .raf-root[data-raf-host-tokens='off'] {
+    --raf-h-background: initial;
+    --raf-h-foreground: initial;
+    --raf-h-card: initial;
+    --raf-h-card-foreground: initial;
+    --raf-h-popover: initial;
+    --raf-h-popover-foreground: initial;
+    --raf-h-muted: initial;
+    --raf-h-muted-foreground: initial;
+    --raf-h-accent: initial;
+    --raf-h-accent-foreground: initial;
+    --raf-h-border: initial;
+    --raf-h-input: initial;
+    --raf-h-primary: initial;
+    --raf-h-primary-foreground: initial;
+    --raf-h-ring: initial;
+    --raf-h-danger: initial;
+    --raf-h-radius: initial;
+    --raf-h-font-sans: initial;
+  }
+
+  .raf-root[data-raf-scheme='dark'] {
+    color-scheme: dark;
+    --raf-d-background: oklch(0.17 0.01 260);
+    --raf-d-foreground: oklch(0.95 0.005 260);
+    --raf-d-card: oklch(0.21 0.012 260);
+    --raf-d-card-foreground: oklch(0.95 0.005 260);
+    --raf-d-popover: oklch(0.23 0.012 260);
+    --raf-d-popover-foreground: oklch(0.95 0.005 260);
+    --raf-d-muted: oklch(0.25 0.012 260);
+    --raf-d-muted-foreground: oklch(0.7 0.015 260);
+    --raf-d-accent: oklch(0.27 0.015 260);
+    --raf-d-accent-foreground: oklch(0.95 0.005 260);
+    --raf-d-border: oklch(0.3 0.012 260);
+    --raf-d-input: oklch(0.34 0.012 260);
+    --raf-d-primary: oklch(0.68 0.15 262);
+    --raf-d-primary-foreground: oklch(0.17 0.02 262);
+    --raf-d-ring: oklch(0.68 0.15 262);
+    --raf-d-success: oklch(0.7 0.14 155);
+    --raf-d-warning: oklch(0.78 0.14 75);
+    --raf-d-danger: oklch(0.68 0.19 25);
+    --raf-d-canvas: oklch(0.15 0.008 260);
+    --raf-d-shadow-card: 0 1px 2px oklch(0 0 0 / 0.4);
+    --raf-d-shadow-pop: 0 12px 32px -8px oklch(0 0 0 / 0.6), 0 2px 6px oklch(0 0 0 / 0.3);
+  }
+
+  .raf-root[data-raf-density='compact'] {
+    --raf-density-scale: var(--raf-density, 0.8);
+    --raf-connector-len: var(--raf-connector-length, 2.25rem);
+    --raf-stage-w: var(--raf-stage-width, 16rem);
+    --raf-step-h: var(--raf-step-min-height, 2.25rem);
+    font-size: var(--raf-font-size, 0.8125rem);
+  }
+
+  /* Scoped reset in place of a global preflight. */
+  .raf-root,
+  .raf-root *,
+  .raf-root ::before,
+  .raf-root ::after {
+    box-sizing: border-box;
+    border: 0 solid;
+    margin: 0;
+    padding: 0;
+  }
+  .raf-root :where(button, input, select, textarea) {
+    font: inherit;
+    color: inherit;
+    background: transparent;
+    letter-spacing: inherit;
+  }
+  .raf-root :where(button, [role='button']) {
+    cursor: pointer;
+  }
+  .raf-root :where(button:disabled) {
+    cursor: not-allowed;
+  }
+  .raf-root :where(ul, ol) {
+    list-style: none;
+  }
+  .raf-root :where(svg) {
+    display: block;
+    flex-shrink: 0;
+  }
+  .raf-root :where(:focus-visible) {
+    outline: 2px solid var(--raf-c-ring);
+    outline-offset: 2px;
+  }
+  .raf-root :where(input::placeholder, textarea::placeholder) {
+    color: var(--raf-c-muted-foreground);
+    opacity: 0.8;
+  }
+}
+
+@layer components {
+  /* Dot grid behind the canvas. */
+  .raf-canvas-grid {
+    background-color: var(--raf-c-canvas);
+    background-image: radial-gradient(
+      color-mix(in oklab, var(--raf-c-foreground) 14%, transparent) 1px,
+      transparent 1px
+    );
+    background-size: 16px 16px;
+  }
+
+  /* Connector line segments; widths and colours come from tokens. */
+  .raf-line-v {
+    width: var(--raf-connector-w);
+    background: var(--raf-c-connector);
+  }
+  .raf-line-h {
+    height: var(--raf-connector-w);
+    background: var(--raf-c-connector);
+  }
+
+  /*
+   * Branch columns draw their own share of the split and rejoin bars, so the bar
+   * spans exactly from the first to the last branch centre. Logical insets keep
+   * this correct in RTL.
+   */
+  .raf-branch-col::before,
+  .raf-branch-col::after {
+    content: '';
+    position: absolute;
+    height: var(--raf-connector-w);
+    background: var(--raf-c-connector);
+    inset-inline: 0;
+  }
+  .raf-branch-col::before {
+    top: 0;
+  }
+  .raf-branch-col::after {
+    bottom: 0;
+  }
+  .raf-branch-col:first-child::before,
+  .raf-branch-col:first-child::after {
+    inset-inline-start: 50%;
+  }
+  .raf-branch-col:last-child::before,
+  .raf-branch-col:last-child::after {
+    inset-inline-end: 50%;
+  }
+  .raf-branches[data-all-ended] > .raf-branch-col::after {
+    display: none;
+  }
+
+  .raf-diamond {
+    width: 2.5rem;
+    height: 2.5rem;
+    transform: rotate(45deg);
+    border-radius: 0.5rem;
+  }
+  .raf-diamond > * {
+    transform: rotate(-45deg);
+  }
+
+  .raf-root [data-raf-tree] :where([role='treeitem']:focus-visible) {
+    outline: none;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .raf-root *,
+    .raf-root *::before,
+    .raf-root *::after {
+      animation-duration: 0.01ms !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+@keyframes raf-pop-in {
+  from {
+    opacity: 0;
+    transform: scale(0.97) translateY(-2px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes raf-fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
