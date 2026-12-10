@@ -1,0 +1,38 @@
+[
+  {
+    "name": "@usmansaleem10/approval-flow-core (everything, without zod)",
+    "path": "packages/approval-flow-core/dist/index.js",
+    "ignore": ["zod"],
+    "limit": "10 kB"
+  },
+  {
+    "name": "@usmansaleem10/approval-flow-core (validate only)",
+    "path": "packages/approval-flow-core/dist/index.js",
+    "import": "{ validate }",
+    "ignore": ["zod"],
+    "limit": "3 kB"
+  },
+  {
+    "name": "@usmansaleem10/react-approval-flow (FlowBuilder, without peer and runtime deps)",
+    "path": "packages/react-approval-flow/dist/index.js",
+    "import": "{ FlowBuilder }",
+    "ignore": [
+      "react",
+      "react-dom",
+      "radix-ui",
+      "@dnd-kit/core",
+      "@dnd-kit/sortable",
+      "@dnd-kit/utilities",
+      "zod",
+      "clsx",
+      "@usmansaleem10/approval-flow-core"
+    ],
+    "limit": "26 kB"
+  },
+  {
+    "name": "@usmansaleem10/react-approval-flow/styles.css",
+    "path": "packages/react-approval-flow/dist/styles.css",
+    "limit": "7 kB",
+    "rolldown": false
+  }
+]

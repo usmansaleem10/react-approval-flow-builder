@@ -268,7 +268,7 @@
     outline: 2px solid var(--raf-c-ring);
     outline-offset: 2px;
   }
-  .raf-root :where(input::placeholder, textarea::placeholder) {
+  .raf-root ::placeholder {
     color: var(--raf-c-muted-foreground);
     opacity: 0.8;
   }

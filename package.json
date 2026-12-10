@@ -8,8 +8,8 @@
   "author": "Muhammad Usman Saleem",
   "scripts": {
     "dev": "pnpm --filter demo dev",
-    "build": "pnpm -r --filter ./packages/* build && pnpm --filter demo build",
-    "build:packages": "pnpm -r --filter ./packages/* build",
+    "build": "pnpm build:packages && pnpm --filter demo build",
+    "build:packages": "pnpm --filter \"./packages/**\" build",
     "typecheck": "pnpm -r typecheck && tsc -p tsconfig.json --noEmit",
     "lint": "eslint .",
     "test": "vitest run --coverage",
@@ -25,8 +25,11 @@
     "release": "pnpm build:packages && changeset publish"
   },
   "devDependencies": {
+    "@arethetypeswrong/cli": "^0.18.5",
+    "@changesets/cli": "^3.1.0",
     "@eslint/js": "^10.0.1",
     "@playwright/test": "^1.66.0",
+    "@size-limit/preset-small-lib": "^14.3.0",
     "@tailwindcss/vite": "^4.3.5",
     "@testing-library/dom": "^10.4.2",
     "@testing-library/jest-dom": "^8.0.0",
@@ -44,8 +47,10 @@
     "jsdom": "^31.1.0",
     "prettier": "^3.10.2",
     "prettier-plugin-tailwindcss": "^0.8.1",
+    "publint": "^0.3.25",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
+    "size-limit": "^14.3.0",
     "tailwindcss": "^4.3.5",
     "typescript": "~6.0.3",
     "typescript-eslint": "^8.75.0",
