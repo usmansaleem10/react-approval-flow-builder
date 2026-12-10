@@ -23,23 +23,28 @@ const isEditable = (el: EventTarget | null): boolean =>
  */
 export function Canvas({ scrollRef, contentRef }: CanvasProps) {
   const { flow, state, dispatch, config, zoom, focusInspector, announce } = useEditor();
-  const { labels, classNames, dir, registry } = config;
+  const { labels, classNames, dir } = config;
   const drag = useDragState();
   const treeRef = useRef<HTMLDivElement>(null);
   const entries = useMemo(() => flattenTree(flow), [flow]);
   const selectedId = state.selectedId;
   const tabStop = selectedId && entries.some((e) => e.id === selectedId) ? selectedId : (entries[0]?.id ?? null);
 
+  // Set by keyboard actions that re-render or remove the focused item, so focus is restored afterwards.
+  const restoreFocus = useRef(false);
+
   // Keep keyboard focus on the selected item while the tree has focus, and keep it in view.
   useEffect(() => {
+    const keepFocus = restoreFocus.current;
+    restoreFocus.current = false;
     if (!selectedId) return;
     const el = treeRef.current?.querySelector<HTMLElement>(`[data-raf-item="${CSS.escape(selectedId)}"]`);
     if (!el) return;
-    if (treeRef.current?.contains(document.activeElement) && document.activeElement !== el) {
+    if ((keepFocus || treeRef.current?.contains(document.activeElement)) && document.activeElement !== el) {
       el.focus({ preventScroll: true });
     }
     el.scrollIntoView?.({ block: 'nearest', inline: 'nearest' });
-  }, [selectedId]);
+  }, [selectedId, flow]);
 
   const onKeyDown = (event: KeyboardEvent<HTMLDivElement>) => {
     if (drag.active || isEditable(event.target)) return;
@@ -55,6 +60,7 @@ export function Canvas({ scrollRef, contentRef }: CanvasProps) {
       if (loc?.kind === 'branch' ? vertical : !vertical) return;
       event.preventDefault();
       const direction = event.key === 'ArrowUp' || event.key === backward ? -1 : 1;
+      restoreFocus.current = true;
       dispatch({ type: 'nudge', id: itemId, direction });
       return;
     }
@@ -76,9 +82,9 @@ export function Canvas({ scrollRef, contentRef }: CanvasProps) {
     }
     if (event.key === 'Delete' || event.key === 'Backspace') {
       event.preventDefault();
-      const name = loc ? (loc.kind === 'step' ? registry.get(loc.step).label : labels.untitled) : labels.untitled;
+      restoreFocus.current = true;
       dispatch({ type: 'remove', id: itemId });
-      announce(labels.announceRemoved(target.getAttribute('aria-label') ?? name));
+      announce(labels.announceRemoved(target.getAttribute('aria-label') ?? labels.untitled));
       return;
     }
     if (event.key === 'Enter') {

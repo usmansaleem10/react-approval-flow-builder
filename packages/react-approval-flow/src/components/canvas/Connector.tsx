@@ -1,5 +1,5 @@
 import { useDroppable } from '@dnd-kit/core';
-import { type NodeKind, type NodePath, canInsertNode, createNode } from '@usmansaleem10/approval-flow-core';
+import { type NodeKind, type NodePath, canInsertNode, createNode, isNoopNodeMove, locate } from '@usmansaleem10/approval-flow-core';
 
 import { useDragState } from '../../dnd/FlowDndProvider.js';
 import { type DropData, isCompatible, isInsideDragged } from '../../dnd/resolveDrop.js';
@@ -29,7 +29,10 @@ export function Connector({ path, withinIds, grow = false }: { path: NodePath; w
   const { setNodeRef } = useDroppable({ id, data });
 
   const active = drag.active;
-  const relevant = active !== null && isCompatible(active, data) && !isInsideDragged(active, data);
+  const source = active?.type === 'node' ? locate(flow, active.id) : null;
+  // Slots right above or below the dragged node would not move it; don't offer them.
+  const noop = source?.kind === 'node' && isNoopNodeMove(source.path, path);
+  const relevant = active !== null && isCompatible(active, data) && !isInsideDragged(active, data) && !noop;
   const isOver = drag.overId === id;
   const verdict = isOver ? drag.resolution : null;
   const valid = verdict?.ok === true && verdict.plan.type !== 'noop';
