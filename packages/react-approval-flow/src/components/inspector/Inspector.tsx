@@ -86,7 +86,9 @@ function PanelHeader({
         <span className="raf:text-[11px] raf:font-semibold raf:tracking-wide raf:text-muted-foreground raf:uppercase">
           {kind}
         </span>
-        <span dir="auto" className="raf:truncate raf:text-sm raf:font-semibold">{title}</span>
+        <span dir="auto" className="raf:truncate raf:text-sm raf:font-semibold">
+          {title}
+        </span>
       </div>
       <IssueBadge issues={issues} />
       {actions}

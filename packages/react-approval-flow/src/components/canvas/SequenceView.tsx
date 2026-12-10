@@ -161,7 +161,9 @@ function DecisionView({
             selected ? 'raf:border-primary' : 'raf:border-border',
           )}
         >
-          <span dir="auto" className="raf:truncate raf:text-sm raf:font-semibold">{name}</span>
+          <span dir="auto" className="raf:truncate raf:text-sm raf:font-semibold">
+            {name}
+          </span>
           {renderNodeExtras?.(decision)}
           <IssueBadge issues={issues} />
           <Menu
@@ -301,8 +303,13 @@ function BranchColumn({
           <GripIcon size={12} />
         </span>
         <span className="raf:flex raf:min-w-0 raf:flex-col raf:py-0.5 raf:leading-tight">
-          <span dir="auto" className="raf:truncate raf:font-semibold">{name}</span>
-          <span dir="auto" className={cn('raf:truncate', isDefault ? 'raf:text-muted-foreground raf:italic' : 'raf:text-primary')}>
+          <span dir="auto" className="raf:truncate raf:font-semibold">
+            {name}
+          </span>
+          <span
+            dir="auto"
+            className={cn('raf:truncate', isDefault ? 'raf:text-muted-foreground raf:italic' : 'raf:text-primary')}
+          >
             {describeBranch(branch, decision, format)}
           </span>
         </span>

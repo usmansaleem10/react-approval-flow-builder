@@ -101,9 +101,13 @@ export function StepRow({ step, stageId, index, count, level, withinIds, indicat
         <div className="raf:min-w-0 raf:flex-1">{kind.renderContent(step)}</div>
       ) : (
         <div className="raf:flex raf:min-w-0 raf:flex-1 raf:flex-col">
-          <span dir="auto" className="raf:truncate raf:text-sm raf:font-medium">{name}</span>
+          <span dir="auto" className="raf:truncate raf:text-sm raf:font-medium">
+            {name}
+          </span>
           {kind.summary ? (
-            <span dir="auto" className="raf:truncate raf:text-xs raf:text-muted-foreground">{kind.summary(step, labels)}</span>
+            <span dir="auto" className="raf:truncate raf:text-xs raf:text-muted-foreground">
+              {kind.summary(step, labels)}
+            </span>
           ) : null}
         </div>
       )}

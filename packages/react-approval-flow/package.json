@@ -47,7 +47,8 @@
     "!src/**/*.test.ts",
     "!src/**/*.test.tsx",
     "!src/test",
-    "CHANGELOG.md"
+    "CHANGELOG.md",
+    "README.md"
   ],
   "scripts": {
     "build": "rm -rf dist && tsc -p tsconfig.build.json && pnpm build:css",
