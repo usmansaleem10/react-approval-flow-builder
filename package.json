@@ -15,7 +15,7 @@
     "test": "vitest run --coverage",
     "test:watch": "vitest",
     "test:e2e": "playwright test",
-    "screenshots": "playwright test e2e/screenshots.spec.ts",
+    "screenshots": "SCREENSHOTS=1 playwright test e2e/screenshots.spec.ts",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "size": "size-limit",
