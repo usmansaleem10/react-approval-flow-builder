@@ -13,6 +13,9 @@ permissions:
 
 jobs:
   release:
+    # Publishing is switched off until the repo variable NPM_PUBLISH is set to 'true'
+    # (and npm trusted publishing or an NPM_TOKEN secret is configured).
+    if: vars.NPM_PUBLISH == 'true'
     name: Version or publish
     runs-on: ubuntu-latest
     steps:
